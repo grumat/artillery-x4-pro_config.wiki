@@ -28,7 +28,7 @@ This is a summary of how to operate nozzle or bed temperatures:
 
 This box allows one to control the print job, like interrupt or re-print:
 
-![Job Control](images/job-control-fs8.png)
+![job-control-fs8.png](images/job-control-fs8.png)
 
 
 # Motion Control
