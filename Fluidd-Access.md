@@ -4,17 +4,17 @@ To access your **fluidd** web interface, make sure you are connected to your WIF
 
 Then select the **[Set]** button and the **[Net]** tab. This will display a picture similar to the following:
 
-![IP address](../images/ip-address-fs8.png)
+[[/images/ip-address-fs8.png]]
 
 Take note of your IP address, which varies from case to case. In my case it is `192.168.1.171`.
 
 Open your favorite browser and type in your IP address to access the **fluidd** web interface:
 
-![Type IP address](images/type-ip-address-fs8.png)
+[[/images/type-ip-address-fs8.png]]
 
 This access your Klipper installation of your printer and displays the **fluidd** web interface, which looks like this:
 
-![fluidd](../images/fluidd-fs8.png)
+[[/images/fluidd-fs8.png]]
 
 This is the main page which allows to monitor and control your printer.
 
