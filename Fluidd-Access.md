@@ -4,7 +4,7 @@ To access your **fluidd** web interface, make sure you are connected to your WIF
 
 Then select the **[Set]** button and the **[Net]** tab. This will display a picture similar to the following:
 
-![IP address](images/ip-address-fs8.png)
+![IP address](/images/ip-address-fs8.png)
 
 Take note of your IP address, which varies from case to case. In my case it is `192.168.1.171`.
 
