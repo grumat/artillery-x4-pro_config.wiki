@@ -14,7 +14,7 @@ Open your favorite browser and type in your IP address to access the **fluidd** 
 
 This access your Klipper installation of your printer and displays the **fluidd** web interface, which looks like this:
 
-[[/images/fluidd-fs8.png]]
+[[images/fluidd-fs8.png]]
 
 This is the main page which allows to monitor and control your printer.
 
