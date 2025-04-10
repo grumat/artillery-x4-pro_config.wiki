@@ -1,4 +1,4 @@
-# Nozzle Wipe and Purge Line Fix
+# Summary
 
 To fix the problem described above, you should edit the Artillery Machine Profile, on the **Machine G-Code** tab - **Machine start G-Code** and replace the third line `S{temperature_vitrification[0]}` by `S{nozzle_temperature_range_low[0]}`
 
@@ -49,7 +49,7 @@ G92 E0
 > I reviewed the `X4 Plus` configuration and the problem also exists there. In this case you should modify the 3rd line only. The complete contents listed here refer to the 240x240 bed size and will fail on a model with a bigger heat bed.
 
 
-## Background
+# Background
 
 This is the original script provided by Orca Slicer:
 
@@ -148,9 +148,10 @@ M140 S[first_layer_bed_temperature];
 M104 S[first_layer_temperature];
 # Move to test area on the left/bottom of the PEI sheet
 # The following line moves will do the following pattern:
-#                        />>>>>>>>>>>>>>>>>>>>>>>>>>>\              [third line]
-# >>>>>>>>>>>>>>>>>>>>>>>:>>>>>>>>>>>>>>>>>>>>>>>>>>>:>>>>>\        [first line]
-#                        \<<<<<<<<<<<<<<<<<<<<<<<<<<<:<<<<</        [second line]
+#                        />>>>>>>>>>>>>>>>>>>>>>>>>>>\           [third line]
+# >>>>>>>>>>>>>>>>>>>>>>>:>>>>>>>>>>>>>>>>>>>>>>>>>>>:>>>>>\     [first line]
+#                        \<<<<<<<<<<<<<<<<<<<<<<<<<<<:<<<<</     [second line]
+#                                                    :
 #                                               [fourth line]
 G1 X0 Y0.8 Z0.8 F18000
 # Stop Extruder

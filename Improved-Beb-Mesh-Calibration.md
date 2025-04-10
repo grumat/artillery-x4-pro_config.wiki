@@ -1,10 +1,11 @@
-# Improved Beb Mesh Calibration
+# Summary
 
 In the current firmware, calibration settings is adjusted to a 36 point matrix. This is what you get when using the control panel on the printer.
 
 Some of the marketing sheets talk about 9x9 mesh and probably an overkill for this bed size. But if you want to use a finer grained bed mesh you can change a simple line to activate the feature.
 
-## Procedure
+
+# Procedure
 
 To Change this option do the following:
 - Open the *fluidd* web interface 

@@ -1,4 +1,4 @@
-# The Inductive Z-Probe
+# Summary
 
 This is the _Achilles tendon_ of this printer. According to the specification, an inductive proximity sensor has repeatability error of 0.04 mm, while a BL-Touch sensor achieves a 10 factor improvement.
 

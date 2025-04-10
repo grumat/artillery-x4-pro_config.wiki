@@ -1,10 +1,7 @@
-# Filament Tips
-
-
 These are key filament settings for my printer.
 
 
-## SunLu PLA Meta Blue
+# SunLu PLA Meta Blue
 
 | Parameter            | Value     |
 |----------------------|-----------|
@@ -15,7 +12,7 @@ These are key filament settings for my printer.
 | Max Volumetric Speed | 26        |
 
 
-## SunLu PLA Meta Magenta
+# SunLu PLA Meta Magenta
 
 | Parameter            | Value     |
 |----------------------|-----------|
@@ -26,7 +23,7 @@ These are key filament settings for my printer.
 | Max Volumetric Speed | 21        |
 
 
-## SunLu PETG Grey
+# SunLu PETG Grey
 
 | Parameter            | Value     |
 |----------------------|-----------|
@@ -37,7 +34,7 @@ These are key filament settings for my printer.
 | Max Volumetric Speed | 21        |
 
 
-## SunLu PETG Black
+# SunLu PETG Black
 
 | Parameter            | Value     |
 |----------------------|-----------|
