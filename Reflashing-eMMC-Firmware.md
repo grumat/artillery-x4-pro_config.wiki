@@ -45,6 +45,8 @@ It can be easily found on AliExpress, eBay or Amazon.
 
 ## eMMC module
 
+> **Important!** Make sure your printer is powered off and disconected from the mains.
+
 The eMMC is attached to the main board of the printer with two screws. Yo have to remove the module and connect to the **Makerbase EMMC Adapter**.
 
 The image shown the module connected to the readers socket:
@@ -82,4 +84,21 @@ The write operation may take some time:
 
 ![balena-writing-fs8.png](images/balena-writing-fs8.png)
 
+
+# Reinstalling eMMC into printer
+
+After Balena etcher has finished my windows Machine complained about the disk needing a fix. You can ignore this and just wait until the tool prompts you it has finished.
+
+Balena Etcher *safely eject* the writer from your computer.
+
+So to finish do the following steps:
+- Unplug the reader from your PC
+- Unplug the eMMC from the reader
+- Gently insert it back into the printers main board
+- Gently fix the screws back. You don't need to excessively tighten the screws.
+- Close everything.
+- Connect printer to main power supply and turn it on
+
+It is expected a full start of the printer, like in a brand new device.
+Because the image is in a cleared state, **all calibrations** are required to be performed before you can print.
 
