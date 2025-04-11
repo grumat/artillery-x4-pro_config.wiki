@@ -1,7 +1,8 @@
 # Summary
 
 
-When filament runs out, printer runs the `PAUSE` macro. The problem is that it just raises the gantry a bit (Z-axis). Ideally, it should move the X axis to the purge area, since we don't want to load filament and throw purged plastic over the printed object.
+When filament runs out, printer runs the `PAUSE` macro. The problem is that it just raises the gantry a couple of centimeters (Z-axis), resting directly over the printed part.  
+Ideally, it should move the X axis to the purge area, since we don't want mess when loading filament and throwing purged plastic over the printed object.
 
 To accomplish this, modify the `[gcode_macro PAUSE]` section of your `printer.cfg` file and add the line `G1 X-5 F6000` after the line `G90`.
 

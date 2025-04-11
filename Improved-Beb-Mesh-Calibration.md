@@ -27,3 +27,6 @@ algorithm:bicubic
 bicubic_tension:0.2
 mesh_pps: 2, 2
 ```
+
+TIP: The amount of bed mesh points are increased with the option `mesh_pps`, which produces mathematical points using the configured `algorithm`.  
+So, in most cases, the standard values are quite good.

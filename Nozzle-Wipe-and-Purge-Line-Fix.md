@@ -1,6 +1,24 @@
 # Summary
 
-To fix the problem described above, you should edit the Artillery Machine Profile, on the **Machine G-Code** tab - **Machine start G-Code** and replace the third line `S{temperature_vitrification[0]}` by `S{nozzle_temperature_range_low[0]}`
+The **Machine start G-code** script of the Orca slicer contains a set of issues, that I cover in details on the **Background section** at the end of this article.
+
+To fix these problems, you should edit the Artillery Machine Profile, on the **Machine G-Code** tab - **Machine start G-Code** and replace the third line `S{temperature_vitrification[0]}` by `S{nozzle_temperature_range_low[0]}`
+
+
+Open the printer profile:
+
+![edit-orca-profile-fs8.png](images/edit-orca-profile-fs8.png)
+
+
+Modify the profile according to my previous instructions:
+
+![modify-orca-profile-fs8.png](images/modify-orca-profile-fs8.png)
+
+Click on the **Save current machine** button. Because you are editing a system profile, you have to add your custom profile name, like in the example below:
+
+![new-machine-profile.png](images/new-machine-profile.png)
+
+This is enough to fix the issue. Just remember to select this profile instead of the system profile.
 
 Here is the complete contents (**for X4-Pro only!!!**):
 
@@ -198,5 +216,5 @@ There are of couple of comments and issues in respect of this script:
     > The material softens at this temperature, so when the bed temperature is equal to or greater than it, it's highly recommended to open the front door and/or remove the upper glass to avoid clogging.
   - So, this is also known as *vitrification temperature* of the plastic. When choosing the softening temperature for the extruder, the plastic is still in a *quasi-solid state*, which is not adequate for the nozzle cleanup that comes next.
   - When looking for the temperature graph you will notice that the nozzle cools down, since the `G28` takes time enough to cause it.
-- Right after `G28`, there comes the nozzle wipe, but with too lower temperature, meaning, this has barely an effect
+- Right after `G28`, there comes the nozzle wipe, but with too lower temperature, meaning, this has barely an effect. 
 - After wiping the nozzle it sets the correct temperature and starts to draw a purge line, which cannot work, because nozzle is not hot enough. I fear that this also forces filament, which will get *milled* by the extruder and possibly cause initial flow variations.

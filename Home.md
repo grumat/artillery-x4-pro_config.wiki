@@ -21,15 +21,18 @@ The information provided here is based on the following versions:
 
 ## Orca Slicer
 
-I switched all my experience to OrcaSlicer and I am not willing to try anything developed by hardware manufacturers. This is the same if you buy a Toyota with a Toyota navigation system. Although you can use it for street guidance it is never comparable to Google Maps, Microsoft Here We Go or Waze. And it just never will be. Up to the point that I gave up buying a Toyota in 2019 because the Media system did not support iPhone or Android integration.
-
-> In contrast, the same POV happens with 3D printers, when one choose to pay premium price for a Bambu Lab.  
-In my case, my tinkering nature, which does not apply to cars, drove me to choose a a good quality construct for a fair price.
+I switched all my experience to OrcaSlicer and I am not willing to try anything developed by hardware manufacturers. This is the same if you buy a Toyota with a Toyota navigation system. Although you can use it for street guidance it is never comparable to Google Maps, Microsoft Here We Go or Waze. And it just never will be. 
 
 
 ## Artillery SW4-Pro firmware 1.5.3
 
 There are lots of reports on the Internet regarding failures happening with these machines when using older firmware versions. Specially the hot end crashing into the build platform. From day 1, I upgrade my firmware to avoid any inconvenience and I recommend to the exactly the same, if you own this printer.
+
+# Tips
+
+These articles collect brief usage tips:
+- [Fluidd Access](Fluidd-Access) covers some of the features offered by the Web interface of the printer.
+- [Filament Tips](Filament-Tips) contains a short collection of filament calibration information and should be used as a start point for Filament usage.
 
 
 # Issues and Fixes
@@ -39,9 +42,6 @@ This section collects my improvements to the original printer configuration.
 - [Nozzle Wipe and Purge Line Fix](Nozzle-Wipe-and-Purge-Line-Fix)
 - [Improved Beb Mesh Calibration](Improved-Beb-Mesh-Calibration)
 - [X Homing For Pause](X-Homing-For-Pause)
+- [The Inductive Z‐Probe](The-Inductive-Z‐Probe)
 
-
-# Filament Tips
-
-[This section](Filament-Tips) contains a short collection of filament calibration information and should be used as a start point for Filament usage.
 
