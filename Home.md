@@ -33,6 +33,7 @@ There are lots of reports on the Internet regarding failures happening with thes
 
 These articles collect brief usage tips:
 - [Fluidd Access](Fluidd-Access) covers some of the features offered by the Web interface of the printer.
+- [SSH Access](SSH-Access) describes how to access the Artillery SSH console.
 - [Filament Tips](Filament-Tips) contains a short collection of filament calibration information and should be used as a start point for Filament usage.
 - [Writing an eMMC Image](Reflashing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
 
