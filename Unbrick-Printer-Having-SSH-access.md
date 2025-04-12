@@ -14,7 +14,7 @@ I provided a copy extracted from the original image downloaded from the Artiller
 
 I've shared them in a Mega account and you should select the one that matches your printer model:
 
-- [Artillery SW4 Pro](): sw4pro-factory.tar.bz2
+- [Artillery SW4 Pro](https://mega.nz/file/Q1MGSRBI#sAiG7aycJ-9s8yX60CDkz71tmXBeGJ0KjXqQ9bfwupc): sw4pro-factory.tar.bz2
 - [Artillery SW4 Plus](https://mega.nz/file/col0HZoJ#KPEGS8pzVI_j11NUDvR2G2wiGgIjEKUtXsMo1GznJCc): sw4plus-factory.tar.bz2
 
 > On the **background** section below I described How I generated these files.
@@ -95,10 +95,16 @@ systemctl stop makerbase-client.service
 
 Your printer UI will be unresponsive now.
 
-Restore the home directory:
+- Restore the home directory for a **Sidewinder X4 Plus**:
 
 ```sh
 tar -xvj --overwrite -f /home/mks/gcode_files/sda1/sw4plus-factory.tar.bz2 .
+```
+
+- Restore the home directory for a **Sidewinder X4 Pro**:
+
+```sh
+tar -xvj --overwrite -f /home/mks/gcode_files/sda1/sw4pro-factory.tar.bz2 .
 ```
 
 This will extract a lot of files. Just be patient.
@@ -143,3 +149,5 @@ These are the steps:
 - Cleanup: `cd /home/mks/Desktop/`, `umount sda2` and `rmdir sd2`
 - Use **WinSCP** to copy the file to Windows.
 - Share the file on a cloud drive, since github does not allow a file that big (and I want to avoid the use of `git lfs`).
+
+> Please note that this guide can be performed on a Linux machine, which would run much faster. This was done for the fun of using a printer as a Desktop Linux...
