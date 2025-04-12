@@ -37,7 +37,7 @@ Type in the **Host name (or IP address)** the IP value of your printer, then pre
 
 Confirm the server key by pressing the **[Accept]** button.
 
-Next the connection is made and a login prompt is displayed. For the login use `mks` and the password `makerbase`. This is the default user access for a [MakerBase SKIPR](https://makerbase3d.com/product/skipr-board-with-quad-core-64bits-soc-stm32f407vet6-onboard-runs-klipper-with-emmc-for-voron-vs-raspberry-pi-raspi/) main board, which this product is based.  
+Next the connection is made and a login prompt is displayed. For the login use `mks` and the password `makerbase`. This is the default user access for a [MakerBase SKIPR](https://makerbase3d.com/product/skipr-board-with-quad-core-64bits-soc-stm32f407vet6-onboard-runs-klipper-with-emmc-for-voron-vs-raspberry-pi-raspi/) main board, which this product is based on.  
 Artillery kindly preserved this information unchanged, which lets us tinker our printers.
 
 You should press **[Enter]**/**[Return]** after each login and password. Then the following screen should appear:
@@ -69,6 +69,7 @@ Make sure you have at least 1.4 GB free. If not, try cleaning some space by eras
 - `/home/mks/gcode_files`
 - `/home/mks/simage_space`
 - `/home/mks/Videos`
+- `/home/mks/plrtmpA.*`
 
 If enough space is available, enter the home directory:
 
@@ -106,11 +107,11 @@ rsync -av --delete backup/ mks
 
 # Brief Description of a Failed Attempt
 
-Like most Klipper distribution, you type `./kiauh/kiauh.sh` for the update tool, which I advise against it. I did the following steps before I brick my printer:
+Like most Klipper distribution, you type `./kiauh/kiauh.sh` for the update tool, which **I strongly advise against it**. I did the following steps before I **brick** my printer:
 - Script has updates, I updated it
 - All installed klipper elements has updates and I installed them
 - After installing the Python layer it detects that the STM32 MCU that controls the hardware is outdated and complains
-- At this point the UI process detects that the printer has an Issue and enters an recovery mode.
+- At this point the UI process detects that the printer has an Issue and enters a recovery mode.
 - In this recovery mode it will just write the old firmware back to the MCU and a recursion starts.
 - By the way, the UI program is the `/home/mks/Desktop/myfile/ws/build/mksclient` which you can stop/kill
 
@@ -119,14 +120,21 @@ Like most Klipper distribution, you type `./kiauh/kiauh.sh` for the update tool,
 
 ## Other Attempts
 
-These are some upgrade attempts that to unbrick the printer .
+These are some upgrade attempts to unbrick the printer .
 
 
 ### Compile New MCU Firmware
 
 Compile the firmware and discover where the `mksclient` looks for the binary file when programming the ST32 MCU. Presumably `/home/mks/klipper.bin`.
 
-This should fix the problem, but I don't care for a new Klipper.
+Not tested, but MCU upgrade command is:
+```
+/home/mks/Desktop/myfile/others/mcu_update.sh
+```
+
+Though, firmware should be copied to `/root` and `/home/mks/klipper.bin` 
+
+This should fix the problem, but I don't care for a new Klipper. <big>**So use the information on this section at your own risk!**</big>
 
 
 ### Update `moonraker` and `fluidd` Without Updating Klipper
