@@ -46,5 +46,6 @@ This section collects my improvements to the original printer configuration.
 - [Improved Beb Mesh Calibration](Improved-Beb-Mesh-Calibration)
 - [X Homing For Pause](X-Homing-For-Pause)
 - [The Inductive Z‐Probe](The-Inductive-Z‐Probe)
+- [Unbrick Printer Having SSH Access](Unbrick-Printer-Having-SSH-access)
 
 
