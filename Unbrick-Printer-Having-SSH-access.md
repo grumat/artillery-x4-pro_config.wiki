@@ -1,0 +1,1 @@
+This section describes the procedure to unbrick a printer that still has SSH access.
