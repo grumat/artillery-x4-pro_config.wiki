@@ -1,0 +1,1 @@
+This article briefly introduces to the SSH access to your Artillery SW4 printer.
