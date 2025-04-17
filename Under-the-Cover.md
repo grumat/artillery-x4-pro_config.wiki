@@ -39,9 +39,11 @@ This picture is a close look to the **heat bed cabling**:
 
 ![heat-bed-cabling.jpg](images/heat-bed-cabling.jpg)
 
-On the left side of the main board we see a bunch of sensor cabling:
+On the left side of the main board we see connections for all fans and the gantry led strip:
 
 ![heat-bed-cabling.jpg](images/main-board-left.jpg)
+
+> At the center of this image you see the SWD connection. This connector allows the *Serial Wire Debug* to access the STM32 chip in low level, using a ST-Link debug probe.
 
 Detail of the installation of the **Resonance Compensation Sensor**:
 
