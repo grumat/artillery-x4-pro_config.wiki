@@ -10,13 +10,42 @@ Please note that a warranty seal is attached to the Stepper-Y:
 
 ![warranty-void.jpg](images/warranty-void.jpg)
 
+This is a general view, after removing the bottom cover: 
+
+![general-view.jpg](images/general-view.jpg)
+
+At the top section you see the:
+- AC socket module
+- The Stepper Y motor.
+    
+At the center section:
+- Left: Cabling for AC, stepper Y and the resonance compensation sensor,
+- Center: The power supply
+- Right: Cabling for the gantry and the heat bed.
+
+At the bottom section:
+- Main board
+- Cooler
+
 The next picture shown the AC cabling:
 
 ![ac-cabling.jpg](images/ac-cabling.jpg)
 
 A detail of the AC input and the Stepper-Y:
 
-![ac-cabling.jpg](images/ac-input-steppery-detail.jpg)
+![ac-input-steppery-detail.jpg](images/ac-input-steppery-detail.jpg)
+
+This picture is a close look to the **heat bed cabling**:
+
+![heat-bed-cabling.jpg](images/heat-bed-cabling.jpg)
+
+On the left side of the main board we see a bunch of sensor cabling:
+
+![heat-bed-cabling.jpg](images/main-board-left.jpg)
+
+Detail of the installation of the **Resonance Compensation Sensor**:
+
+![adx1-detail.jpg](images/adx1-detail.jpg)
 
 > TODO
 
