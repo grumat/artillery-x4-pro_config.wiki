@@ -29,13 +29,14 @@ I switched all my experience to OrcaSlicer and I am not willing to try anything 
 There are lots of reports on the Internet regarding failures happening with these machines when using older firmware versions. Specially the hot end crashing into the build platform. From day 1, I upgrade my firmware to avoid any inconvenience and I recommend to the exactly the same, if you own this printer.
 
 
-# Tips
+# Tips And Infos
 
 These articles collect brief usage tips:
 - [Fluidd Access](Fluidd-Access) covers some of the features offered by the Web interface of the printer.
 - [SSH Access](SSH-Access) describes how to access the Artillery SSH console.
 - [Filament Tips](Filament-Tips) contains a short collection of filament calibration information and should be used as a start point for Filament usage.
 - [Writing an eMMC Image](Reflashing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
+- [Under the Cover](Under-the-Cover) shows a collection of photos of the printer internal circuits.
 
 
 # Issues and Fixes
