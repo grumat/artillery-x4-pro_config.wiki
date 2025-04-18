@@ -37,6 +37,7 @@ These articles collect brief usage tips:
 - [Filament Tips](Filament-Tips) contains a short collection of filament calibration information and should be used as a start point for Filament usage.
 - [Writing an eMMC Image](Reflashing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
 - [Under the Cover](Under-the-Cover) shows a collection of photos of the printer internal circuits.
+- [STM32 MCU Firmware Backup Using the SSH Terminal](STM32-MCU-Firmware-Backup-Using-the-SSH-Terminal) walks through the step of DFU access of the STM32 MCU.
 
 
 # Issues and Fixes
