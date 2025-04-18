@@ -31,6 +31,10 @@ The next picture shown the AC cabling:
 
 ![ac-cabling.jpg](images/ac-cabling.jpg)
 
+And a more detailed view of the wiring of the power module:
+
+![power-supply-cabling.jpg](images/power-supply-cabling.jpg)
+
 A detail of the AC input and the Stepper-Y:
 
 ![ac-input-steppery-detail.jpg](images/ac-input-steppery-detail.jpg)
@@ -41,9 +45,26 @@ This picture is a close look to the **heat bed cabling**:
 
 On the left side of the main board we see connections for all fans and the gantry led strip:
 
-![heat-bed-cabling.jpg](images/main-board-left.jpg)
+![main-board-left.jpg](images/main-board-left.jpg)
 
 > At the center of this image you see the SWD connection. This connector allows the *Serial Wire Debug* to access the STM32 chip in low level, using a ST-Link debug probe.
+
+The next picture contains a lot of important stuff.
+
+![main-board-stepper-cabling.jpg](images/main-board-stepper-cabling.jpg)
+
+You can see:
+- All stepper motors connectors right above each blue heat-sinks.
+- The eMMC sit on a socket. Two screws keep it tight.
+- At the right side near the cooler you have the WIFI chip in a shielded case. The thinblack cable right to it, is the antenna cable, which is routed to the antenna connector.
+- The green heat-sink covers the main CPU which runs an Armbian Linux distributions and serves most Klipper computing stuff.
+- On the bottom left, not so visible the STM32F402 MCU which is responsible for the time critical systems, for motion, heating and fans. It works as a slave, following all instructions sent by the main CPU.
+
+Almost the same content as before, but another angle:
+
+![main-board-top.jpg](images/main-board-top.jpg)
+
+An additional detail here are the power cabling wires an polarity.
 
 Detail of the installation of the **Resonance Compensation Sensor**:
 
