@@ -66,6 +66,14 @@ Almost the same content as before, but another angle:
 
 An additional detail here are the power cabling wires an polarity.
 
+And a *solo* image of the main board is here:
+
+![mainboard.jpg](images/mainboard.jpg)
+
+Some interesting upgrades I see here:
+- Additional USB port
+- An Ethernet connector for direct network. I've observed that Linux shows a second IP address.
+
 Detail of the installation of the **Resonance Compensation Sensor**:
 
 ![adx1-detail.jpg](images/adx1-detail.jpg)
