@@ -55,12 +55,15 @@ This is a Linux terminal (actually an Armbian distro) and usual Debian command a
 To create a local backup of your printer, so you are able to do some disaster recovery follow these instructions.
 
 Enter `root` user, typing:
+
 ```sh
 sudo -i
 ```
+
 This command may ask you the password. repeat the same password used during the login.
 
 Please check available space, typing:
+
 ```sh
 df -h
 ```
@@ -78,6 +81,7 @@ cd /home
 ```
 
 Make the backup using the following command:
+
 ```sh
 rsync -av mks/ backup
 ```
@@ -89,6 +93,7 @@ This will create the `/home/backup` folder with an exact copy of the `/home/mks`
 In the case you want to restore the backup, it is very similar to the previous, using the following commands.
 
 Change to `root` user (not required if you are already using the root account):
+
 ```sh
 sudo -i
 ```

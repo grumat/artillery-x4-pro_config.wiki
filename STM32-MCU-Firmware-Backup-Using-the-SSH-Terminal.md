@@ -7,7 +7,7 @@ But yes, with a couple of modification, easily found on the web, you are able to
 # Introduction
 
 A printer supporting Klipper is divided in two processing units:
-- The main uni,t which is a RockChip 64 bits CPU, running a Linux distribution, which has enough power to run Klipper and the web services required for the high level access to your printer
+- The main unit which is a RockChip RK3328 64 bits CPU, running a Linux distribution, which has enough power to run Klipper and the web services required for the high level access to your printer
 - The hardware control unit, which is a STM32F402 32 bits MCU, running the Klipper firmware. This unit has direct access to the hardware and can control hardware signals in realtime, using dedicated high precision timers.
 
 ## Dual Processor Approach
@@ -73,9 +73,9 @@ systemctl stop klipper.service
 
 Note that after this command, the touchscreen of your printer does not respond anymore.
 
-## Configure GPIO of the RockChip64 CPU
+## Configure GPIO of the RK3328 CPU
 
-TO drive the MCU pins needed to enable DFU mode we have to configure two pins of the RockChip64 CPU. This is the Linux CPU you are currently logged in.
+TO drive the MCU pins needed to enable DFU mode we have to configure two pins of the RockChip RK3328 CPU. This is the Linux CPU you are currently logged in.
 
 ```sh
 echo out > /sys/class/gpio/gpio83/direction
