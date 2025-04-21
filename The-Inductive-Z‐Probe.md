@@ -45,7 +45,69 @@ On the standard installation of the printer, Klipper will try just two samples f
 > **Note 2:** If you repeat the test you will notice that the values varies a lot, demonstrating that this type of sensor is not very stable.
 
 
-# Improving Z-Offset
+# Collecting Information
+
+When researching the problem I collected the following information:
+
+
+## Fine Tune the Klipper's Sample Algorithm
+
+The most common way to improve the Z-Offset reading is by increasing the number of samples taken by the sensor. This is very easy and requires simple fine tuning of the `printer.cfg` file. 
+
+Klipper averages the samples taken and use this result as Z-Offset. This uses the principle that averaging an infinite number of sample approximates to the real value because averaging removes the inherent noise of the system. Yes, in real world infinite is not practical, so we have to increase the total number of samples. Default firmware sets this to two samples. So 5 samples more than doubles that precision. Possibly for most users, a value of 10 is better since it will not increase the total print time too much.
+
+
+## Sensor Rotation
+
+One Facebook user told me that one known procedure is to rotate the sensor horizontally 180°. Initial testings didn't show a sensible improvement.
+
+The main issue here for the normal user is that the factory print head case collides with the sensor. which means you cannot close the print head. But if you have a customized print head cover, this will not be an issue.
+
+Also, we have to fine tune the `printer.cfg` since the read spot of the sensor moves by 6 mm.
+
+
+## Slower Speed when Sampling Sensor
+
+Another suggested option found on forums is to decrease the speed of the Z axis when the sensor is sampled. This is very obvious, since we will have less mechanical vibration during the procedure.
+
+
+## Filter Capacitors
+
+One of the most classic rule for electronics design is the addition of filter capacitors. Actually two: One capable of storing energy to address current spikes of a circuit and a second that cuts high frequency that has the potential of increasing noise in the circuit.
+
+By looking at the print head board I wasn't able to find them. Does the sensor incorporates them? I could not find the data-sheet for the **Baolsen N3F-H4NB**.
+
+
+## Attached Filament
+
+It seems to me that when a filament is attached the quality of the reading gets worse. This is a understandable mechanical issue and there are no optimal way to fix this.
+
+
+# Establishing a Test Procedure
+
+Because we have here too many variables I urge to have a systematic way to evaluate a setting. I was already thinking to write some script or code that performs an automated way for that challenge, but for my luck I found an user that already did this for another printer.
+
+Actually a fantastic solution that I surely cannot compete. This can be found in [https://github.com/KiloQubit/probe_accuracy](https://github.com/KiloQubit/probe_accuracy).
+
+> I had to change two parameters so that this script works for our case.
+
+
+## Dividing the Problem in Steps
+
+The `PROBE_ACCURACY` macro tests the accuracy of the probe and this will be used for this tests. This does not affect Z-Offset calibration.
+
+So, regardless of the physical attributes of the sensor, the first topic has to be done independently. Regardless of the physical tuning we intend to do, averaging more samples haves to be done independently.
+
+Another point that we want to isolate is the use of filament. This will be the final test, because it is never a good idea to add additional variables to a system being tested. If this has too much impact it will obfuscate the other improvements.
+
+Using the automated test referred on the previous topic I will divide the tests in the following steps:
+- Sensor rotation.
+- Speed reduction.
+- Filter capacitors on the print head.
+- Adding a filament.
+
+
+# Increasing Number of Z-Offset Sample Steps
 
 So, to optimize the Z-offset value we have to improve the quality of the probe and my proposal is to increase the total number of samples to 5 to reduce variance of the average value used as Z-Offset.
 
@@ -59,8 +121,9 @@ For this do the following steps:
 
 Perform the following changes:
 - Change the `samples` to **5**
+- If you are absolutely interested in a reliable Z-offset value, change this value to **10**.
 
-> Although there are room for other improvements, do not change other values before reading the Klipper documentation for more details. You could brick your printer.
+> <big>**Very important here:** There are some configurations on this file that shall not be changed, unless you really know what you are doing. You can brick your printer!</big>
 
 The result should look like this:
 
@@ -70,33 +133,388 @@ When ready, press the **Save & Restart** button so that the new values make effe
 
 > It is recommended to repeat bed mesh calibration after this modification.
 
-# Some Results
+# Running Tests
 
-The table below illustrates some results that were acquired all in a row. Here we check stability.
+Before we run the tests the modification proposed on the previous topic was done and Klipper restarted so that the configuration takes place. Actually, this does not affects the results from `PROBE_ACCURACY`. 
 
+We run the test according to the instructions found in [https://github.com/KiloQubit/probe_accuracy](https://github.com/KiloQubit/probe_accuracy) to perform a lengthy test that runs for almost one hour testing the Z-sensor accuracy.
 
-|   Max    |   Min    |  Range   |   Avg    |  Median  |  StdDev  |
-|----------|----------|----------|----------|----------|----------|
-| 0.097500 | 0.087500 | 0.010000 | 0.092000 | 0.090000 | 0.003317 |
-| 0.095000 | 0.085000 | 0.010000 | 0.090000 | 0.090000 | 0.002958 |
-| 0.095000 | 0.082500 | 0.012500 | 0.089250 | 0.088750 | 0.004191 |
-| 0.100000 | 0.085000 | 0.015000 | 0.089250 | 0.087500 | 0.004039 |
-| 0.100000 | 0.082500 | 0.017500 | 0.091000 | 0.091250 | 0.005025 |
-| 0.090000 | 0.082500 | 0.007500 | 0.087000 | 0.087500 | 0.002915 |
-| 0.090000 | 0.082500 | 0.007500 | 0.087500 | 0.087500 | 0.002236 |
-| 0.095000 | 0.085000 | 0.010000 | 0.089750 | 0.090000 | 0.002839 |
+The test consists of the normal motion initialization, where X, Y and Z are initialized. This time, the Z offset already uses the new sampling rules tat we have set before.
+
+Then the test runs the `PROBE_ACCURACY` command without interruption and watches the result storing it into a file. It has 4 phases:
+- Runs 5 minutes with the cold system.
+- Runs 30 Minutes with the heat bed at 70°C.
+- Keeps heat bed and starts nozzle at 150°C for 15 minutes.
+- Turns heaters off and waits to cool down for 15 minutes.
 
 
-Values before the modification:
+## Standard Configuration
 
-|   Max    |   Min    |  Range   |   Avg    |  Median  |  StdDev  |
-|----------|----------|----------|----------|----------|----------|
-| 0.127500 | 0.070000 | 0.057500 | 0.095250 | 0.092500 | 0.015590 |
-| 0.132500 | 0.075000 | 0.057500 | 0.092500 | 0.088750 | 0.015732 |
-| 0.107500 | 0.077500 | 0.030000 | 0.094250 | 0.095000 | 0.009940 |
-| 0.107500 | 0.072500 | 0.035000 | 0.095250 | 0.097500 | 0.010455 |
-| 0.105000 | 0.070000 | 0.035000 | 0.084750 | 0.083750 | 0.010808 |
-| 0.110000 | 0.082500 | 0.027500 | 0.092250 | 0.091250 | 0.008020 |
-| 0.117500 | 0.062500 | 0.055000 | 0.096250 | 0.098750 | 0.016479 |
-| 0.120000 | 0.075000 | 0.045000 | 0.093250 | 0.092500 | 0.013465 |
+The graphic below displays the result obtained with the standard configuration:
+
+![probe_accuracy_0.jpg](images/probe_accuracy_0.jpg)
+
+### Results
+
+Start Condition:
+- Bed Temperature: 27.7
+- Nozzle Temperature: 28.2
+
+Stats for Moving Window of 10 Consecutive Elements:
+- Total Diff/StdDev: 29.09 µm / 8.71 µm
+- Phase 1 Diff/StdDev: 30.62 µm / 9.19 µm
+- Phase 2 Diff/StdDev: **29.64 µm** / **8.88 µm**
+- Phase 3 Diff/StdDev: 28.21 µm / 8.42 µm
+- Phase 4 Diff/StdDev: 27.58 µm / 8.30 µm
+
+Offset Shift for Power Supply Load:
+- Bed Power On: -9.62
+- Nozzle Power On: 6.12
+
+Offset Shift By Test Duration:
+- Reference (2 min): 0.33 µm
+- dZ @12 min: -43.25 µm
+- dZ @35 min: 19.00 µm
+- dZ @41 min: 2.83 µm
+- dZ @54 min: -11.17 µm
+
+### Some Considerations
+
+The graph has lots of information: 
+- The scale left refers to the temperature, which are represented by the blue and red lines
+- The blue line refers to the heat bed and the blueish background is the phase when it is turned on.
+- The red line refers to the nozzle and the reddish background is the phase when the activation of the nozzle is added to the heat bed.
+- The grey dots refers to the standard deviation of the samples. Note that the rightmost scale refers to this data, The more accurate a sensor is the lower is this value.
+
+We are mostly interested in the standard deviation, specifically the value for phase 2, which is what happens in a real world use case. The value of **Z stddev** is **8.88µm** and it is the average of a moving window of StdDev of 10 samples. In words: Compute the StdDev of 10 consecutive samples, move one sample away and repeat until no more data available. Each result is stored in a collection from which we obtain the average.  
+This makes sense since the Z-offset is calculated on a "local" set of samples and temperature just adds a shift to them.
+
+The black vertical bars are min and max of the obtained Z-offset and the following important observations should be considered:
+- The **Z (mm)** scale refers to them
+- Our target is to reduce the amplitude ("Z-range") of these vertical bars. To match the real world use case again the phase 2 values are the one we have to watch. For instance, the variation is **29.64 µm**, which is more than what Klipper documentation suggests.
+- Note that a calibration with cold heat-bed deviates when the heat rises, by almost 0.04 mm. But, this is not the really relevant, since the print start script calibrates Z-offset only when the heat bed is at working temperature.
+- Also there seems to be a correlation with the current drawn of the power supply. Note that when the blue area starts the heat bed uses 100% of its power capacity to warm up and a sudden variation on the Z-offset is observed. This could be explained by the missing capacitors or some inductive signal affecting the probe.
+- Some temperature compensation seems to exist on the sensor, because graph starts to shift in direction of its initial value, reducing the difference by almost 0.02mm, while temperature is constant. 
+- The sudden variation also happens when the nozzle heats. This could be related to the fan nearby, blowing the cold end. The filter capacitor theory may also be the case here. 
+
+
+## Rotating Sensor
+
+This pictures show the printhead with the extruder removed:
+
+![proximity-sensor.jpg](images/proximity-sensor.jpg)
+
+Just remove the screw that fixes the proximity sensor, rotate it 180° horizontally and fix it again. Make sure that the sensor is orthogonal to the print head when fixing the screw.
+
+After the modification, the result looks like this:
+
+![proximity-sensor-swapped.jpg](images/proximity-sensor-swapped.jpg)
+
+The sensor is at the bottom right of the printhead body.
+
+Another important settings you have to adjust after this rotation is the new probe offset position. Edit the `printer.cfg` file and search the `[probe]` section.  
+Because the sensor spot moved 6 mm in direction of the nozzle tip, change the `y_offset` parameter from **17** to **11**.
+
+```ini
+[probe]
+pin:PA8
+x_offset:-17
+y_offset: 11
+#z_offset: 0.160
+speed: 10.0
+samples: 5
+samples_result: average
+sample_retract_dist: 5.0
+samples_tolerance_retries: 5
+```
+
+After all these changes, save the file and restart Klipper. 
+
+> **Important to mention:** after this change you have to recalibrate your printer: **Z-offset** and **bed mesh**.
+
+The following graphic shows as a result of the accuracy test:
+
+![probe_accuracy_180.jpg](images/probe_accuracy_180.jpg)
+
+### Results
+
+Start Condition:
+- Bed Temperature: 28.4
+- Nozzle Temperature: 28.7
+
+Stats for Moving Window of 10 Consecutive Elements:
+- Total Diff/StdDev: 14.86 µm / 4.56 µm
+- Phase 1 Diff/StdDev: 13.23 µm / 4.06 µm
+- Phase 2 Diff/StdDev: **15.31 µm** / **4.67 µm**
+- Phase 3 Diff/StdDev: 13.96 µm / 4.33 µm
+- Phase 4 Diff/StdDev: 15.39 µm / 4.71 µm
+
+Offset Shift for Power Supply Load:
+- Bed Power On: -5.00
+- Nozzle Power On: 8.63
+
+Offset Shift By Test Duration:
+- Reference (2 min): 0.83 µm
+- dZ @12 min: -19.58 µm
+- dZ @35 min: -4.17 µm
+- dZ @41 min: 14.25 µm
+- dZ @54 min: -24.92 µm
+
+### Some Comments
+
+It is incredible how a simple change like this, reduced the error to the half.
+
+Because this modification shows that is a quality gain we will keep it and go to the next optimization.
+
+
+## Slowing Down Calibration Speed
+
+The next optimization that we want to perform, is to reduce the mechanical vibrations, by reducing the speed.
+
+Edit the `printers.cfg` file and search the `[probe]` section. We will reduce the speed from **10.0** to **5.0** mm/s. 
+
+Because no calibration is performed when lifting the Z axis, we add the `lift_speed: 10.0` line so that it rise speed is not affected.
+
+We saw improvements on the previous step, so we force Klipper to accept only better min/max ranges. So we reduce the value of `samples_tolerance`.
+
+The configuration section should look like this:
+
+```ini
+[probe]
+pin:PA8
+x_offset:-17
+y_offset: 11
+#z_offset: 0.160
+speed: 5.0
+lift_speed: 10.0
+samples: 5
+samples_result: average
+sample_retract_dist: 5.0
+samples_tolerance: 0.025
+samples_tolerance_retries: 5
+```
+
+Save the file and restart Klipper to reload changes. 
+
+> **Important to mention:** after this change you have to recalibrate your printer: **Z-offset** and **bed mesh**.
+
+The new results can be seen on the graph below:
+
+![probe_accuracy_slow.jpg](images/probe_accuracy_slow.jpg)
+
+### Results
+
+Start Condition:
+- Bed Temperature: 35.2
+- Nozzle Temperature: 34.0
+
+Stats for Moving Window of 10 Consecutive Elements:
+- Total Diff/StdDev: 12.59 µm / 3.85 µm
+- Phase 1 Diff/StdDev: 9.77 µm / 3.03 µm
+- Phase 2 Diff/StdDev: **13.12 µm** / **4.03 µm**
+- Phase 3 Diff/StdDev: 12.29 µm / 3.73 µm
+- Phase 4 Diff/StdDev: 12.36 µm / 3.71 µm
+
+Offset Shift for Power Supply Load:
+- Bed Power On: -10.75
+- Nozzle Power On: 9.25
+
+Offset Shift By Test Duration:
+- Reference (2 min): 2.58 µm
+- dZ @12 min: -17.33 µm
+- dZ @35 min: -0.67 µm
+- dZ @41 min: 9.50 µm
+- dZ @54 min: -12.92 µm
+
+### Comments
+
+Again, the standard deviation and min/max ranges reduced in all phases.
+
+> One problem of this test that I don't let the printer cool down sufficiently and the test started with a considerable bed temperature. This affects the performance of the *offsets*, shown in other rows.  
+Sorry, I cannot repeat this test because the next change is already applied in my printer and it cannot be easily undone.
+
+Because this modification shows that is a quality gain we will keep it and go to the next optimization.
+
+
+## Adding a Filter Capacitor
+
+Since I observed on the previous graphs that the switching of a high current element causes immediate shift of the sample values, which is unrelated to temperature, that does not build up instantly, I am very confident that the proximity sensor does not incorporate significant filtering on its power pins.
+
+If this is true, this is a serious design flaw of this printer, that costs just a couple of cents to be fixed.
+
+Now, we need to combine two capacitors. One for the current storage and the other for high frequency filter. Because of physical restrictions you cannot have both properties on a capacitor of this size and this explains why two components are needed.
+
+This combination helps producing a smooth supply voltage to any active component. This is so common, that every circuit has lots of them spread out on the circuit board. These have to be as near as possible to the power input of the active component. This recommendation is valid specially if you have almost 1m long flat cable separating your power supply from your active device.
+
+The flat cable acts like a big *antenna* capturing specially high frequency noise. Also, it has resistance and sufficient length that we can talk about *impedance*. This is a very complex matter, haunting engineers for decades, on many branches of electronic devices.  
+The proposed solution is cheap, simple and produces good results, although not perfect.
+
+
+### Removing the Auxiliary Board
+
+For this optimization you will have to take the extruder apart:
+- Make sure the printer is turned off
+- Disconnect the flat cable.
+- Remove the two screws and the top cover.
+- Remove the 3 screws of the Stepper E.
+- Now that all parts are loose, gently disconnect the connectors. Note that this tiny connector and cables are really delicate. Do not pull the cables. Connectors can be removed with the help of a tweezer or the tip of a screw-driver.
+- After all components are disconnected and safely stored, remove the two screws that hold the *auxiliary board*.
+
+This board looks like this picture:
+
+![ph-board-front.jpg](images/ph-board-front.jpg)
+
+As a reference, these are the connections:
+- Stepper motor, with pins marked **1B**, **1A**, **2A** and **2B**.
+- Proximity sensor, with pins marked **24V**, **NC**, **Z+S** and **Z+G**.
+- The heater uses a bigger connector so that a 48W heater can work reliably. The pins are marked with **HE0+** and **HE0-**.
+- The connector for the cold end fan is marked with **FAN0+** and **FAN0-**. 
+- The connector for the LEDs have pins **5V**, **GND** and **L-S**.
+- The thermistor is connected to the connector having pins **TE+** and **TE-**.
+- The fan used for part cooling, attached to the print head plastic cover is connected on the other side and the connector is marked with **FAN1-** and **FAN1+**.
+
+
+### Building the Filter
+
+Because we don't have too much space, we have to use SMD technology. I have a 100µF/25V bipolar SMD laying around here, that will be used as current buffer. Actually I would recommend a 35V or 50V part, but I don't have one of that size. The other capacitor is a conventional *thru-hole* having 43nF that will work as high frequency filter.
+
+As a rule of thumb there are no *exact* value for these components:
+- For current buffer you have to use something with 10µF or more and voltage above 25V. For SMD technology 35V or more is recommended because they suffer degradation on their limits. You can use a unipolar capacitor as well, but note that the `+` pin should be attached to the 24V pin.
+- For the high frequency filter us something in the range of 100nF. Pass through components are usually better, but SMD options of high quality specification can also do the job.
+
+Both capacitors have to be connected in parallel. This picture shows the final result:
+
+![sensor-filter-caps.jpg](images/sensor-filter-caps.jpg)
+
+Then I encapsulated this mount using a shrink tube.
+
+### Adding the Filter to the Board
+
+Find the sensor connector on your board. Above is a clear picture showing all the available connectors.
+
+The filter shall be added between **24V** and **Z+G**. If you use a polarized capacitor make sure that the positive mark (`+`) is soldered to the **24V** pin. 
+
+> Note that **Z+G** is actually the same as **GND**, but don't you dare joining them. This wire goes separately until the main board which joins them. This is an important feature that avoid ground loops, a reason for additional noise.
+
+The final result is shown now:
+
+![ph-board-with-filter.jpg](images/ph-board-with-filter.jpg)
+
+> I advice to use a multimeter to control short circuits before mounting all parts again.
+
+## Performing the Test
+
+Now look at the new figures:
+
+![probe_accuracy_slow_cap.jpg](images/probe_accuracy_slow_cap.jpg)
+
+### Results
+
+Start Condition:
+- Bed Temperature: 29.0
+- Nozzle Temperature: 29.0
+
+Stats for Moving Window of 10 Consecutive Elements:
+- Total Diff/StdDev: 12.10 µm / 3.73 µm
+- Phase 1 Diff/StdDev: 10.99 µm / 3.39 µm
+- Phase 2 Diff/StdDev: **12.63 µm** / **3.89 µm**
+- Phase 3 Diff/StdDev: 11.32 µm / 3.48 µm
+- Phase 4 Diff/StdDev: 11.91 µm / 3.72 µm
+
+Offset Shift for Power Supply Load:
+- Bed Power On: -10.88
+- Nozzle Power On: 8.75
+
+Offset Shift By Test Duration:
+- Reference (2 min): -16.33 µm
+- dZ @12 min: -46.08 µm
+- dZ @35 min: 20.17 µm
+- dZ @41 min: 12.08 µm
+- dZ @54 min: -8.33 µm
+
+
+### Comments
+
+In general, we can observe an improvement, although marginal. Phase 1 cannot be considered since the system has not cooled sufficiently on the previous test, which contaminated the offset schift we observe on every single case. 
+
+> This phenomenon suggests that a re-heated printer should perform better.
+
+I recommend the addition of these capacitors, even if the improvement was on the 3 to 7% range. But if you don't have the skills or material to perform it you are good to go with the enhancements done until now.
+
+
+## Loading Filament
+
+Now that we have an optimized figure I added a filament and repeated the test once more:
+
+![probe_accuracy_slow_cap.jpg](images/probe_accuracy_filament.jpg)
+
+
+### Results
+
+Start Condition:
+- Bed Temperature: 30.3
+- Nozzle Temperature: 31.2
+
+Stats for Moving Window of 10 Consecutive Elements:
+- Total Diff/StdDev: 14.73 µm / 4.49 µm
+- Phase 1 Diff/StdDev: 41.04 µm / 12.64 µm
+- Phase 2 Diff/StdDev: **12.99 µm** / **3.96 µm**
+- Phase 3 Diff/StdDev: 12.14 µm / 3.67 µm
+- Phase 4 Diff/StdDev: 11.66 µm / 3.53 µm
+
+Offset Shift for Power Supply Load:
+- Bed Power On: 5.00
+- Nozzle Power On: 10.00
+
+Offset Shift By Test Duration:
+- Reference (2 min): 54.25 µm
+- dZ @12 min: -10.17 µm
+- dZ @35 min: -7.50 µm
+- dZ @41 min: 7.67 µm
+- dZ @54 min: -11.50 µm
+
+### Comments
+
+I reaaly cannot figure out what happened on the Phase 1. Results are catastrophic! And when the heaters starts all of a sudden proximity sensor starts to behave normally.
+
+Observing the phase 2 we can clearly see that the filament did not caused noticeable variance on the results.
+
+
+# Results Table
+
+|                             | Original |  180°  | + Slow | + Filter | + Filament |
+|-----------------------------|:--------:|--------|--------|----------|------------|
+| Bed Start Temp (°C)         |   27.7   |  28.4  |  35.2  |   29.0   |    30.3    |
+| Nozzle Start Temp (°C)      |   28.2   |  28.7  |  34.0  |   29.0   |    31.2    |
+| Phase 1 Diff (µm)           |   30.62  |  13.23 |   9.77 |   10.99  |    41.04   |
+| Phase 2 Diff (µm)           |   29.64  |  15.31 |  13.12 |   12.63  |    12.99   |
+| Phase 3 Diff (µm)           |   28.21  |  13.96 |  12.29 |   11.32  |    12.14   |
+| Phase 4 Diff (µm)           |   27.58  |  15.39 |  12.36 |   11.91  |    11.66   |
+| Total Diff (µm)             |   29.09  |  14.86 |  12.59 |   12.10  |    14.73   |
+| Phase 1 StdDev (µm)         |    9.19  |   4.06 |   3.03 |    3.39  |    12.64   |
+| Phase 2 StdDev (µm)         |    8.88  |   4.67 |   4.03 |    3.89  |     3.96   |
+| Phase 3 StdDev (µm)         |    8.42  |   4.33 |   3.73 |    3.48  |     3.67   |
+| Phase 4 StdDev (µm)         |    8.30  |   4.71 |   3.71 |    3.72  |     3.53   |
+| Total StdDev (µm)           |    8.71  |   4.56 |   3.85 |    3.73  |     4.49   |
+| Bed Power On Offset (µm)    |   -9.62  |  -5.00 | -10.75 |  -10.88  |     5.00   |
+| Nozzle Power On Offset (µm) |    6.12  |   8.63 |   9.25 |    8.75  |    10.00   |
+| Reference 2 min (µm)        |    0.33  |   0.83 |   2.58 |  -16.33  |    54.25   |
+| dZ @720 sec (µm)            |  -43.25  | -19.58 | -17.33 |  -46.08  |   -10.17   |
+| dZ @2100 min (µm)           |   19.00  |  -4.17 |  -0.67 |   20.17  |    -7.50   |
+| dZ @41 min (µm)             |    2.83  |  14.25 |   9.50 |   12.08  |     7.67   |
+| dZ @54 min (µm)             |  -11.17  | -24.92 | -12.92 |   -8.33  |   -11.50   |
+
+
+# Final Considerations
+
+One of the values that I exposed on statistics were the offset values. I actually could not see a valuable pattern.
+
+So following information is relevant:
+- Applying two of the proposed improvements produces a decent improvement.
+- Users with electronic knowledge can add an additional 3 to 7% improvement.
+- Printers that use the same sensor, like Elegoo Neptune 4 can also profit from the information covered here.
+
+I am still thinking of a way to use a BL-Touch of good quality, but they seem too big to fit inside this printhead. Also there is no free wire on the flat cable, which means, adding a servo signal is no directly possible without deactivating another feature.
+
+Another try, could be the use of Panasonic GX-H12A or GX-H15A proximity sensor, which seems compatible. Parameters are very similar, but there is a chance that the Japanese device is better. Price is a concern.
 
