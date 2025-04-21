@@ -139,7 +139,7 @@ Before we run the tests the modification proposed on the previous topic was done
 
 We run the test according to the instructions found in [https://github.com/KiloQubit/probe_accuracy](https://github.com/KiloQubit/probe_accuracy) to perform a lengthy test that runs for almost one hour testing the Z-sensor accuracy.
 
-The test consists of the normal motion initialization, where X, Y and Z are initialized. This time, the Z offset already uses the new sampling rules tat we have set before.
+The test consists of the normal motion initialization, where X, Y and Z are initialized. This time, the Z offset already uses the new sampling rules that we have set before.
 
 Then the test runs the `PROBE_ACCURACY` command without interruption and watches the result storing it into a file. It has 4 phases:
 - Runs 5 minutes with the cold system.
