@@ -171,13 +171,6 @@ Offset Shift for Power Supply Load:
 - Bed Power On: -9.62
 - Nozzle Power On: 6.12
 
-Offset Shift By Test Duration:
-- Reference (2 min): 0.33 µm
-- dZ @12 min: -43.25 µm
-- dZ @35 min: 19.00 µm
-- dZ @41 min: 2.83 µm
-- dZ @54 min: -11.17 µm
-
 ### Some Considerations
 
 The graph has lots of information: 
@@ -253,13 +246,6 @@ Offset Shift for Power Supply Load:
 - Bed Power On: -5.00
 - Nozzle Power On: 8.63
 
-Offset Shift By Test Duration:
-- Reference (2 min): 0.83 µm
-- dZ @12 min: -19.58 µm
-- dZ @35 min: -4.17 µm
-- dZ @41 min: 14.25 µm
-- dZ @54 min: -24.92 µm
-
 ### Some Comments
 
 It is incredible how a simple change like this, reduced the error to the half.
@@ -318,13 +304,6 @@ Stats for Moving Window of 10 Consecutive Elements:
 Offset Shift for Power Supply Load:
 - Bed Power On: -10.75
 - Nozzle Power On: 9.25
-
-Offset Shift By Test Duration:
-- Reference (2 min): 2.58 µm
-- dZ @12 min: -17.33 µm
-- dZ @35 min: -0.67 µm
-- dZ @41 min: 9.50 µm
-- dZ @54 min: -12.92 µm
 
 ### Comments
 
@@ -425,13 +404,6 @@ Offset Shift for Power Supply Load:
 - Bed Power On: -10.88
 - Nozzle Power On: 8.75
 
-Offset Shift By Test Duration:
-- Reference (2 min): -16.33 µm
-- dZ @12 min: -46.08 µm
-- dZ @35 min: 20.17 µm
-- dZ @41 min: 12.08 µm
-- dZ @54 min: -8.33 µm
-
 
 ### Comments
 
@@ -466,12 +438,6 @@ Offset Shift for Power Supply Load:
 - Bed Power On: 5.00
 - Nozzle Power On: 10.00
 
-Offset Shift By Test Duration:
-- Reference (2 min): 54.25 µm
-- dZ @12 min: -10.17 µm
-- dZ @35 min: -7.50 µm
-- dZ @41 min: 7.67 µm
-- dZ @54 min: -11.50 µm
 
 ### Comments
 
@@ -498,23 +464,27 @@ Observing the phase 2 we can clearly see that the filament did not caused notice
 | Total StdDev (µm)           |    8.71  |   4.56 |   3.85 |    3.73  |     4.49   |
 | Bed Power On Offset (µm)    |   -9.62  |  -5.00 | -10.75 |  -10.88  |     5.00   |
 | Nozzle Power On Offset (µm) |    6.12  |   8.63 |   9.25 |    8.75  |    10.00   |
-| Reference 2 min (µm)        |    0.33  |   0.83 |   2.58 |  -16.33  |    54.25   |
-| dZ @720 sec (µm)            |  -43.25  | -19.58 | -17.33 |  -46.08  |   -10.17   |
-| dZ @2100 min (µm)           |   19.00  |  -4.17 |  -0.67 |   20.17  |    -7.50   |
-| dZ @41 min (µm)             |    2.83  |  14.25 |   9.50 |   12.08  |     7.67   |
-| dZ @54 min (µm)             |  -11.17  | -24.92 | -12.92 |   -8.33  |   -11.50   |
 
 
 # Final Considerations
 
-One of the values that I exposed on statistics were the offset values. I actually could not see a valuable pattern.
-
-So following information is relevant:
-- Applying two of the proposed improvements produces a decent improvement.
-- Users with electronic knowledge can add an additional 3 to 7% improvement.
+Following information is relevant:
+- Applying two of the proposed changes produces a decent improvement.
+- Users with electronic knowledge can obtain an additional 3 to 7% improvement.
 - Printers that use the same sensor, like Elegoo Neptune 4 can also profit from the information covered here.
 
-I am still thinking of a way to use a BL-Touch of good quality, but they seem too big to fit inside this printhead. Also there is no free wire on the flat cable, which means, adding a servo signal is no directly possible without deactivating another feature.
+I am still thinking of a way to use a BL-Touch of good quality, but they seem too big to fit inside this printhead. Also there is no free wire on the flat cable, which means, adding a servo signal is not directly possible without deactivating another feature.
 
 Another try, could be the use of Panasonic GX-H12A or GX-H15A proximity sensor, which seems compatible. Parameters are very similar, but there is a chance that the Japanese device is better. Price is a concern.
 
+As weird as it may seem, inductive proximity sensors reads the so-called *eddy currents*. These are very subtle variations on the magnetic field. Added a high gain amplifier build into the internal probe, almost everything can influence the results, even a nearby tip of a screwdriver.  
+Various literature point out that these sensors are quite sensible to magnetic fields, high current variations and high voltage variations, meaning nearby wires should be avoided. Another interesting fact is that manufacturer imposes the mounting of these probes in parallel without a minimal distance between them. 
+
+I tried to bundle my sensor with Alu-tape, which caused permanent **on** switch. I had to remove 3 to 4mm Alu-tape from the tip so it could operate again.
+
+I found some helpful information in ti.com and pepperl-fuchs.com. Texas Instruments encourages you to experiment different mounting solutions.
+
+My theory why rotating the sensor works, is because if has an improved shielding of the print head back metal part, like a *sun hat*. Also, this model is a shielded one, also known as *flush mounting*. Which means you can attach it to a metal plate, as long as the tip is left uncovered. The manufacturer expects clearly that the metal plate is attached to one of the sides. Some internal optimizations may exist in regard of this assumption.  
+See one picture I found:
+
+![proximity-sensor-specs.jpg](images/proximity-sensor-specs.jpg)
