@@ -1,1 +1,65 @@
 This article covers some settings that helps reducing noise.
+
+# General Information
+
+Fans are used to reduce temperatures on your printer. I have the feeling that these printers use too powerful fans. For example, Artillery released a new hot end, which seems not to have such a big heat-sink as the original one. Besides the original uses a black aluminum, which is known for improved thermal dissipation.
+
+The chances that I had to touch the cold end heat-sink was clear to me that it is barely warm. 
+
+So, I am pretty sure that we can reduce the speed to benefit from reduced noise levels.
+
+
+# Important information
+
+The fan responsible for blowing the heat on the cold end is crucial for your print performance. If this part fails you will get a terrible clog on your hot-end that is almost impossible to clean. 
+
+One common mistake is to turn your printer off after the part is done. You cannot do this, because if the heat melts filament inside the cold end then you are done.
+
+Make sure to check this fan periodically for dust. Because it is tiny fan, it tends to rapidly accumulate dust. Keep it clean!
+
+
+# Applying Changes
+
+## Mainboard Fan
+
+Use the [fluidd web interface]((Fluidd-Access)) to edit your `printer.cfg` file.
+
+- Locate the `[heater_fan section fan0]`; This is the one having `pin: PC7`. 
+- Rename it to `[heater_fan mainboard_fan]`. 
+- Update the comment at the start of the section with `#fan for main board`.
+- Add a `fan_speed: 0.8` line.
+
+The final result should look like this:
+
+```ini
+#fan for main board
+[heater_fan mainboard_fan]
+pin: PC7
+shutdown_speed: 1
+heater_temp: 45.0
+fan_speed: 0.8
+```
+
+## Cold End Fan
+
+Use the [fluidd web interface]((Fluidd-Access)) to edit your `printer.cfg` file.
+
+- Locate the `[heater_fan section fan2]`; This is the one having `pin: PC9`. 
+- Rename it to `[heater_fan cold_end_fan]`. 
+- Update the comment at the start of the section with `#fan for cold end`.
+- Add a `fan_speed: 0.8` line.
+
+The final result should look like this:
+
+```ini
+#fan for cold end
+[heater_fan cold_end_fan]
+pin: PC9
+shutdown_speed: 1
+fan_speed: 0.8
+```
+
+Notice that I changed the name stored in brackets. This way, **fluidd** will show friendlier names on the web interface:
+
+![renamed-fans.jpg](images/renamed-fans.jpg)
+

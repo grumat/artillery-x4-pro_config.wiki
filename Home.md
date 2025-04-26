@@ -39,6 +39,7 @@ These articles collect brief usage tips:
 - [Writing an eMMC Image](Reflashing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
 - [Under the Cover](Under-the-Cover) shows a collection of photos of the printer internal circuits.
 - [STM32 MCU Firmware Backup Using the SSH Terminal](STM32-MCU-Firmware-Backup-Using-the-SSH-Terminal) walks through the step of DFU access of the STM32 MCU.
+- [Fan Noise Reduction](Fan-Noise-Reduction) describes a couple of tips to reduce noise caused by fans.
 
 
 # Issues and Fixes
