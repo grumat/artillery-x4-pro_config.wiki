@@ -544,7 +544,10 @@ This is the diagram:
 
 ![output-type-fs8.png](images/output-type-fs8.png)
 
-The output type of this device is open collector. I suppose that the load is a pull-up resistor to the MCU 3.3V level. But you have almost 1m cable separating the sensor from the MCU input pin. In such an application we cannot use a weak pull-up resistor or else you are more exposed to environment noise. Ideally is a resistor matching cable impedance. Without this concern, an inherent propagation jitter could happen.
+The output type of this device is open collector. I suppose that the load is a pull-up resistor to the MCU 3.3V level. But you have almost 1m cable separating the sensor from the MCU input pin.  
+In such an application it is not recommended the use of a weak pull-up resistor. This is because all the cabling are exposed to a noisy environment. Ideally, we should select a resistor that matches the cable impedance. Without this concern, an inherent propagation jitter could happen, which depends on the noise.
+
+> I will keep an I on this matter and provide updates when more information is available.
 
 
 ### Repeatability
