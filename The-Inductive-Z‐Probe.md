@@ -484,7 +484,96 @@ I tried to bundle my sensor with Alu-tape, which caused permanent **on** switch.
 
 I found some helpful information in ti.com and pepperl-fuchs.com. Texas Instruments encourages you to experiment different mounting solutions.
 
-My theory why rotating the sensor works, is because if has an improved shielding of the print head back metal part, like a *sun hat*. Also, this model is a shielded one, also known as *flush mounting*. Which means you can attach it to a metal plate, as long as the tip is left uncovered. The manufacturer expects clearly that the metal plate is attached to one of the sides. Some internal optimizations may exist in regard of this assumption.  
+My theory why rotating the sensor works, is because if has an improved shielding of the print head back metal part, like a *sun hat*. The manufacturer expects clearly that the metal plate is attached to specific side. Some internal optimizations may exist in regard of this assumption.  
 See one picture I found:
 
 ![proximity-sensor-specs.jpg](images/proximity-sensor-specs.jpg)
+
+-----
+
+# **APPENDIX:** Additional Resources
+
+Interestingly these sensors can be found in a lot of brands. Noticeably data sheet images are very similar, even not identical, regardless of the brand.  
+Some examples: BAOLSEN, TOTHEE, CLOWEIT, OMCH, AUCHTEL
+
+Information gathered about this sensor.
+
+| Property                | Information                                             |
+|-------------------------|---------------------------------------------------------|
+| Manufacturer            | BAOLSEN
+| Website                 | http://www.baolesen.com (no https access!)
+| Product page            | http://www.baolesen.com/vs-html/chanpinxinxi/jiejinkaiguan/2017/0901/75.html
+| Datasheet               | [1-1ZP6141Q0.pdf](http://www.baolesen.com/uploads/soft/190806/1-1ZP6141Q0.pdf)
+| Output Type             | NPN NO
+| Operation Distance      | 4.0 mm &plusmn;8%
+| Stable Sensing Distance | 0 to 3.3mm
+| Repeatability           | Perpendicular to sensing axis: 0.04mm or less
+| Supply Voltage          | 12 to 24V DC (10% Ripple)
+| Current Consumption     | 15mA or less
+| Maximum sink current    | 100mA
+| Response frequency      | 500Hz
+| Protection              | IP67 (Panasonic IP68)
+| Ambient Temperature     | -25 to +70°C
+| Sensing variation (T)   | &plusmn;8% in the -25 to 70°C range
+| Sensing variation (V)   | &plusmn;2% in to 10% supply voltage fluctuation
+| Equivalence             | Panasonic GX-H12A ([Data-sheet](https://github.com/grumat/artillery-x4-pro_config/blob/main/z-offset-test/sensor/mn_gxfh_user_pidsx_en.pdf); [Data-sheet 2](blob:https://octopart.com/fed3d584-e74e-49d7-a77d-ecb1fe3ee42d))
+| Equivalence 2           | Generic BX6-H4
+
+Interestingly **all** specifications are almost identical between Baolsen and Panasonic data-sheets. It is a drop in replacement, with the exception of the *Protection*.
+
+By reading the data-sheet, I see no real care for distance precision on that type of devices. It is more an industrial application to help motion control.
+
+## Dimensions
+
+![baolsen-dimensional.jpg](images/baolsen-dimensional.jpg)
+
+
+## Influence of Surrounding Metal
+
+![sensor-distances.jpg](images/sensor-distances.jpg)
+
+
+# My Observations
+
+Lets look at the most important parameters.
+
+
+## Output Type
+
+This is the diagram:
+
+![output-type-fs8.png](images/output-type-fs8.png)
+
+The output type of this device is open collector. I suppose that the load is a pull-up resistor to the MCU 3.3V level. But you a almost 1m cable separating the sensor to the MCU input pin. In such an application we cannot use a weak pull-up resistor or else you are more exposed to environment noise. Ideally is a resistor matching cable impedance. Without this concern, an inherent propagation jitter could happen.
+
+
+### Repeatability
+
+This assumes a series of readings. Considering that temperature is stable, we aren't subject to the 8% Temperature Sensing Variation, which is abysmal.
+
+The 0.04mm value is quite above the value indicated by Klipper, which is 0.025mm. The factory configuration uses two samples, which should mathematically fall in this target range. But I frequently notice my printer repeating samples again, because the **0.03** in `samples_tolerance` rejects the sample. 
+
+But 0.04mm is only in ideal conditions. In the print head unit, the extruder fan is close to the sensor. So we can assume that we will have more than 0.04mm variation in this input. SO my sincere recommendation is to increase the `samples` parameter minimally to 5. 10 times will additionally halve this error, while not causing a considerable print time increase.
+
+
+### Ambient Temperature and Temperature Sensing Variation
+
+I found this graph on a Panasonic brochure:
+
+![ambient-temperature.jpg](images/ambient-temperature.jpg)
+
+The 8% error applies to the -25 to +70°C. This is on the PETG range and for other materials we can go up to +100°C. This is again a source of variation that increases exponentially.
+
+The recommendations on *Repeatability section* applies here as well.
+
+
+### Supply Voltage Sensing Variation
+
+What caused me some worries, was that statistical tests revealed 3% improvement when reducing the ripple on the supply voltage. The data-sheet reveals 2% variation for a 10% Voltage range. 
+
+Two possibilities here:
+- Baolsen sensor does not follow *cloned* specs
+- Supply voltage varies too much because of the cabling
+
+I am inclined to the second option.
+
