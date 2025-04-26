@@ -516,7 +516,7 @@ Information gathered about this sensor.
 | Ambient Temperature     | -25 to +70°C
 | Sensing variation (T)   | &plusmn;8% in the -25 to 70°C range
 | Sensing variation (V)   | &plusmn;2% in to 10% supply voltage fluctuation
-| Equivalence             | Panasonic GX-H12A ([Data-sheet](https://github.com/grumat/artillery-x4-pro_config/blob/main/z-offset-test/sensor/mn_gxfh_user_pidsx_en.pdf); [Data-sheet 2](blob:https://octopart.com/fed3d584-e74e-49d7-a77d-ecb1fe3ee42d))
+| Equivalence             | Panasonic GX-H12A ([Data-sheet](https://github.com/grumat/artillery-x4-pro_config/blob/main/z-offset-test/sensor/mn_gxfh_user_pidsx_en.pdf); [Data-sheet 2](https://octopart.com/fed3d584-e74e-49d7-a77d-ecb1fe3ee42d))
 | Equivalence 2           | Generic BX6-H4
 
 Interestingly **all** specifications are almost identical between Baolsen and Panasonic data-sheets. It is a drop in replacement, with the exception of the *Protection*.
