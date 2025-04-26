@@ -1,0 +1,1 @@
+This article covers some settings that helps reducing noise.
