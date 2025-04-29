@@ -1,0 +1,1 @@
+This article describes a semi-automated way to calibrate the screws for the Artillery Sidewinder X4 Pro (not S1).
