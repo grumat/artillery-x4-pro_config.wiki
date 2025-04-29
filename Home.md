@@ -40,6 +40,7 @@ These articles collect brief usage tips:
 - [Under the Cover](Under-the-Cover) shows a collection of photos of the printer internal circuits.
 - [STM32 MCU Firmware Backup Using the SSH Terminal](STM32-MCU-Firmware-Backup-Using-the-SSH-Terminal) walks through the step of DFU access of the STM32 MCU.
 - [Fan Noise Reduction](Fan-Noise-Reduction) describes a couple of tips to reduce noise caused by fans.
+- [Adjusting Bed Level Screws](Adjusting-Bed-Level-Screws) shows how to use the `SCREWS_TILT_CALCULATE` Klipper command with the Artillery SW-X4 Pro.
 
 
 # Issues and Fixes
