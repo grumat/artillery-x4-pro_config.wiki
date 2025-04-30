@@ -8,6 +8,15 @@ In recent series, this feature is not present, and all levelling is compensated 
 In this text I will try to abbreviate all the details behind this procedure. For those interested in a more detailed coverage, but not for the SW-X4, please take a look at https://www.printsleo3d.com/screwtilt.
 
 
+# Before we Begin
+
+Before starting, look at the bottom of your bed and and make sure that no slinger body part, including its screws, does not compress your aluminum+foam isolation material. A gentle touch of a screw head and the aluminum foil is ok.
+
+If needed you should pre-level the bed, so that screws are half-ways: not too loose and not too tight.
+
+You can use the printer panel to perform the first approximation. You don't have to be so exact here.
+
+
 # General Description
 
 Lets edit the `printers.cfg` file using the **fluidd** web interface.
@@ -39,11 +48,13 @@ y_offset: 10
 ...
 ```
 
+
 ## Adding a `[screws_tilt_adjust]` Section
 
 Now navigate to the end of this section and before the next section (`[bed_mesh]` in my particular case), add a `[screws_tilt_adjust]` section, depending on your sensor mount position.
 
-### `[screws_tilt_adjust]` Section for the Original Sensor Mount
+
+### SW-X4 Pro: `[screws_tilt_adjust]` Section for the Original Sensor Mount
 
 ```ini
 [screws_tilt_adjust]
@@ -58,7 +69,8 @@ screw4_name: rear left
 screw_thread: CW-M4
 ```
 
-### `[screws_tilt_adjust]` Section for the 180° Sensor Mount
+
+### SW-X4 Pro: `[screws_tilt_adjust]` Section for the 180° Sensor Mount
 
 ```ini
 [screws_tilt_adjust]
@@ -72,6 +84,7 @@ screw4: 60, 195
 screw4_name: rear left
 screw_thread: CW-M4
 ```
+
 
 ### SW-X4 Plus: `[screws_tilt_adjust]` Section for the Original Sensor Mount
 
@@ -90,7 +103,8 @@ screw4_name: rear left
 screw_thread: CW-M4
 ```
 
-> Please consider checking this configuration the first on your printer. It is important that the distance sensor takes the measures exactly over the screw position.
+> Please double check this configuration on your SW-X4 Plus printer: The target is that the distance sensor takes measures exactly over each screw position.
+
 
 ### SW-X4 Plus: `[screws_tilt_adjust]` Section for the 180° Sensor Mount
 
@@ -109,8 +123,7 @@ screw4_name: rear left
 screw_thread: CW-M4
 ```
 
-> Please consider checking this configuration the first on your printer. It is important that the distance sensor takes the measures exactly over the screw position.
-
+> Please double check this configuration on your SW-X4 Plus printer: The target is that the distance sensor takes measures exactly over each screw position.
 
 
 ## Restarting Klipper
@@ -135,21 +148,20 @@ At the end the command will list rotation amount for screws 2, 3 and 4, similar 
 ```
 // 01:20 means 1 full turn and 20 minutes, CW=clockwise, CCW=counter-clockwise
 // front left (base) : x=60.0, y=25.0, z=0.51350
-// front right : x=230.0, y=25.0, z=0.47275 : adjust CW 00:03
+// front right : x=230.0, y=25.0, z=0.47275 : adjust CW 00:23
 // rear right : x=230.0, y=195.0, z=0.48050 : adjust CW 00:03
 // rear left : x=60.0, y=195.0, z=0.45975 : adjust CW 00:05
 ```
 
 Consider the following:
+- The first line indicates how to interpret a value.
+- Values are given in minutes.
 - `CW` means clockwise
 - `CCW` means counter clockwise
-- Use the top bed view to interpret `CW` and `CCW`
-- Values are given in minutes.
-- The first line exemplifies a use case.
-- The front left screw  is the base and will never be changed
-- Look at the bottom of your bed and start with a distance where all the mounting body and screws does not compress your aluminum+foam isolation material.
-- Accept an error of 5 minutes as acceptable
-- Repeat the procedure until you reduce these values to an acceptable error
+- Use the top bed view to interpret `CW` and `CCW` rotation.
+- The front left screw is the base and will never be changed.
+- An error of 5 minutes is acceptable
+- Repeat the procedure until you reduce each screw to this acceptable range.
 - Before repeating the procedure, press the **[MOTORS OFF]** button so that the Z offset is resampled before a new tilt measurement.
 
 After finish, please do an **Auto leveling** using the devices display. Then you are ready to use your printer normally.
