@@ -1,0 +1,1 @@
+This article is partially based on the *Unofficial Klipper Update Guide* by **Savvas Efstratiadis** and introduces the MCU firmware update and UI deactivation for a seamless upgrade procedure.
