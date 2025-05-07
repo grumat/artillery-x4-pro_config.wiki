@@ -1,0 +1,1 @@
+This article complements the [SSH Access](SSH-Access) article by introducing an automated root account access and the use of *WinSCP* as a file manager. These settings are necessary for easier system level tuning of the Operating System.
