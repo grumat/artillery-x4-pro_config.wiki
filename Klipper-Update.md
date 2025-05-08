@@ -1,8 +1,20 @@
 This article is partially based on the *Unofficial Klipper Update Guide* by **Savvas Efstratiadis** and introduces the MCU firmware update and UI deactivation for a seamless upgrade procedure.
 
+# A Word of Warning
+
+The method proposed here was tested on my printer, which is running since then. But these procedures consists of a lot of manual steps and subject to errors. **I take no responsibility if your printer bricks.**
+
+I highly recommend buying an extra MakerBase eMMC module and the USB reader so you are always able to restore your printer to factory defaults.
+
+Note that the procedure explains how to perform a backup, so you are always able to recover  your initial state.
+
+
 # Prerequisites
 
-TODO
+[SSH Access](SSH-Access)
+
+[Advanced SSH Access](Advanced-SSH-Access)
+
 
 # Procedure
 
