@@ -16,7 +16,7 @@ Modify the profile according to my previous instructions:
 
 Click on the **Save current machine** button. Because you are editing a system profile, you have to add your custom profile name, like in the example below:
 
-![new-machine-profile.png](images/new-machine-profile.png)
+![new-machine-profile-fs8.png](images/new-machine-profile-fs8.png)
 
 This is enough to fix the issue. Just remember to select this profile instead of the system profile.
 
