@@ -123,27 +123,84 @@ To install the key select the entire contents of the *Public Key* box, then with
 
 ![puttygen-copy.jpg](images/puttygen-copy.jpg)
 
-Now type the following keys (lowercase, please) on your PuTTY terminal: **[c]**, **[a]**, **[t]** and the spacebar. Then cick the right  mouse button on the PyTTY terminal to paste the clipboard contents to it.
+Now type the following keys (lowercase, please) on your PuTTY terminal: **[e]**, **[c]**, **[h]**, **[o]**, spacebar and **["]**. Then click the right mouse button on the PyTTY terminal to paste the clipboard contents to it.
+
+Don't press **[Enter]** for now, because we haven't finished. Complete the line pressing **["]**, spacebar and `>> authorized_keys`. Now you can finally press **[Enter]**.
 
 This should look like this:
 
-TODO:
-
-```sh
-cat ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDWjKlvidSCpoNm2JBJnxItZgdAYIOz0buMmhbGzcfUumKAEkWTPDrhxwjhzNVS9a4tPuZ9VXOT8Waaw5mTQwIS8Vljsm3oRDIhMbuOcJe0wCi5ewPUrFz587JyelWM5hS+hCa23FxIt6BUQ7hpBrAndIiYQW14gKqECHpx7OorLWRSaKFntPLJvkKnSFCjX3w6qRerQ5gUYJzgOg00tGmuQNTwayIYOCP+Mfq3ySBpJrvMmm1TNvaRIG3ZbaBRFJnybGH+1hTgVlRrYG8cfCNWahtiSADGiGlztqx/hhd8/jCIjqeGdVdor9xC1VeGanGMiJV4DaW13hbTY3Wcb2SR SW-X4
-```
-
-Don't press **[Enter]** for now, because we haven't finished. Complete the line pressing the spacebar and `>> known_hosts`. Now you can finally press **[Enter]**.
-
+![authorized_keys.jpg](images/authorized_keys.jpg)
 
 > Please note that the key contents varies a lot for each individual case.
+
+To complete the operation ssh imposes exclusive user access on the `authorized_keys` file. For this, type:
+
+```sh
+chmod 0600 authorized_keys
+```
+
+Now the key is installed in your printer, for the `root` account.
 
 
 # Pageant - The Key Agent
 
+Run the **pageant** utility.
+
+This tool creates an icon on your toolbar which is a simple SSH key agent. Keys are stored during the windows session and automatically used every time it is required.
+
+![pageant-toolbar.jpg](images/pageant-toolbar.jpg)
+
+Double click the icon to open the **Pageant Key List**:
+
+![pageant-list.jpg](images/pageant-list.jpg)
+
+
 ## Loading the Key
+
+Let us add the key to our list. Click the **[Add Key]** button. 
+This opens a file selection dialog. Navigate to the folder we've added our private key and select the file. If you added a password to the key it is asked now.
+
+If everything is ok, now you have the selected key in the list:
+
+![pageant-list2.jpg](images/pageant-list2.jpg)
+
 
 # Configuring PuTTY
 
+Similarly to the setup covered in [SSH Access](SSH-Access) open Putty and add your IP address:
+
+![putty-key1.jpg](images/putty-key1.jpg)
+
+Now open the **Connection** / **Data** tab on the category selection. For the **Auto-login username** type `root`:
+
+![putty-key2.jpg](images/putty-key2.jpg)
+
+Return back to the **Session** category and type a name for your session, for example, "`SW-X4 root with key`" (see the first picture). The press the **[Save]** button.
+
+Now you have a session record that records all settings in an internal space.
+
+If you click **[Open]** button Putty should login without asking a password:
+
+![putty-key-authentication.jpg](images/putty-key-authentication.jpg)
+
+> *See the first lines. PuTTY reports that user `root` was used and the authentication was validated using the agent.*
+
+
 # Configuring WinSCP
 
+TODO
+
+# Exercise 1: Repeat Configuration for the `mks` Account
+
+The feature covered in this article can also be used on the normal `mks` account.
+
+You can use the same key for both accounts or create a fresh one. If you carefully look at the **PuTTYgen** tool, you have a **[Load]** button. There you can load your private key and have access to the contents to repeat the operation on the other account.
+
+> *Use the `root` account only for system specific settings. Klipper requires a user account and files created by the root account are usually locked for normal users. Following this recommendation will save you headaches.*
+
+
+# Exercise 2: Specify a Session Key
+
+The **pageant** offers an advantage for keys having a password, because it asks the password only once for every boot.
+
+For keys without a password you can actually use a configuration in the PuTTY/WinSCP session, where you specify the path for the key. For example in PuTTY, select the **Connection** / **SSH** / **Auth** / **Credential** category to specify the path for your key.
