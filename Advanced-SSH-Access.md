@@ -142,7 +142,81 @@ chmod 0600 authorized_keys
 Now the key is installed in your printer, for the `root` account.
 
 
-# Pageant - The Key Agent
+# Configuring PuTTY
+
+Similarly to the setup covered in [SSH Access](SSH-Access) open Putty and add your IP address:
+
+![putty-key1.jpg](images/putty-key1.jpg)
+
+Now open the **Connection** / **Data** tab on the category selection. For the **Auto-login username** type `root`:
+
+![putty-key2.jpg](images/putty-key2.jpg)
+
+>*TODO: Add screen and instructions on how to configure the private key. Path is **Connection** / **SSH** / **Auth** / **Credential***
+
+Return back to the **Session** category and type a name for your session, for example, "`SW-X4 root with key`" (see the first picture). The press the **[Save]** button.
+
+Now you have a session record that records all settings in an internal space.
+
+If you click **[Open]** button Putty should login without asking a password:
+
+![putty-key-authentication.jpg](images/putty-key-authentication.jpg)
+
+> *See the first lines. PuTTY reports that user `root` was used and the authentication was validated using the agent.*
+
+
+# Configuring WinSCP
+
+WinSCP is a tool that everyone will love, because it is a graphical file explorer that makes it easy to manage files on your printer.
+
+Open WinSCP and click on **[New Site]** option on the left tree:
+
+![images/wincsp-config.jpg](images/winscp-start.jpg)
+
+Please do the following:
+- Sselect **SCP** file protocol.
+- Fill in the **IP address** of your printer.
+- Keep the port number value **22**.
+- In the user name box type: **root**.
+- Leave the password empty, since we will use the key as authentication method
+
+On my case, the result looks like this:
+
+![images/wincsp-config.jpg](images/wincsp-config.jpg)
+
+Now click on the **[Advanced...]** button. THis opens up a lot of options. We are interested on the **[Authentication]** section, so select it on the left tree.
+
+The single modification you will have to do here is to select your private key. For this click on the **[...]** button at the right of the **Private key file** box. Here you select the private key from the location you have previously saved.
+
+In my setup the result looks like this:
+
+![images/wincsp-config.jpg](images/winscp-advanced.png)
+
+Click **[OK]** to close the **Advanced Site Settings** dialog. It returns back to the **Login** dialog. Here you just click the **[Save]** button.
+
+![images/wincsp-config.jpg](images/winscp-save.jpg)
+
+Ok, ready? Now click the **[Login]** button to start your session. The result is shown on the next picture:
+
+![images/wincsp-config.jpg](images/winscp-browser.jpg)
+
+This tool works similar to the **Windows Explorer**. Some features that I like to mention:
+- At the left tree you see your folder structure.
+- Folder may have nested sub-folders.
+- Folders also have files, which are listed on the big center panel.
+- The center panel is divided in columns, describing each file:
+  - Name column shows file names. Those greyed out are considered **hidden files** and should be considered as *part of the system*.
+  - The second columns displays the **file size**.
+  - The third column lists the **last time** the file was **changed**.
+  - *Rights* shows the **UNIX file permissions**, which we will not cover here. There are tons of information about this stuff.
+  - The *Owner* and *Group* are also part of the **UNIX file permissions** concept. For our case consider files belonging to the **root** as very special ones, that could be brick your printer if not correctly setup. And **mks** are owned by the *pseudo-user* dedicated to manage the *klipper* environment. 
+- System wide configurations are done on the **root** domain and 3D printing specific configurations belongs to the **mks** domain.
+- **root** user owns the entire system and are allowed to edit/manage all other domains. This the reason why the **root** user is also known as **super-user**
+- The **mks** user owns a directory and it's path is `/home/mks`.
+  
+
+
+# **Appendix:** Pageant - The Key Agent
 
 Run the **pageant** utility.
 
@@ -165,31 +239,6 @@ If everything is ok, now you have the selected key in the list:
 ![pageant-list2.jpg](images/pageant-list2.jpg)
 
 
-# Configuring PuTTY
-
-Similarly to the setup covered in [SSH Access](SSH-Access) open Putty and add your IP address:
-
-![putty-key1.jpg](images/putty-key1.jpg)
-
-Now open the **Connection** / **Data** tab on the category selection. For the **Auto-login username** type `root`:
-
-![putty-key2.jpg](images/putty-key2.jpg)
-
-Return back to the **Session** category and type a name for your session, for example, "`SW-X4 root with key`" (see the first picture). The press the **[Save]** button.
-
-Now you have a session record that records all settings in an internal space.
-
-If you click **[Open]** button Putty should login without asking a password:
-
-![putty-key-authentication.jpg](images/putty-key-authentication.jpg)
-
-> *See the first lines. PuTTY reports that user `root` was used and the authentication was validated using the agent.*
-
-
-# Configuring WinSCP
-
-TODO
-
 # Exercise 1: Repeat Configuration for the `mks` Account
 
 The feature covered in this article can also be used on the normal `mks` account.
@@ -198,9 +247,3 @@ You can use the same key for both accounts or create a fresh one. If you careful
 
 > *Use the `root` account only for system specific settings. Klipper requires a user account and files created by the root account are usually locked for normal users. Following this recommendation will save you headaches.*
 
-
-# Exercise 2: Specify a Session Key
-
-The **pageant** offers an advantage for keys having a password, because it asks the password only once for every boot.
-
-For keys without a password you can actually use a configuration in the PuTTY/WinSCP session, where you specify the path for the key. For example in PuTTY, select the **Connection** / **SSH** / **Auth** / **Credential** category to specify the path for your key.

@@ -31,26 +31,42 @@ There are lots of reports on the Internet regarding failures happening with thes
 
 # Tips And Infos
 
-These articles collect brief usage tips:
+Below follows a collection of articles organized by general use cases.
+
+## Access Printer using a PC
+
+These are articles showing ways to access and configure your printer using a PC:
 - [Fluidd Access](Fluidd-Access) covers some of the features offered by the Web interface of the printer.
 - [SSH Access](SSH-Access) describes how to access the Artillery SSH console.
+- [Advanced SSH Access](Advanced-SSH-Access) covers the use of SSH keys to have direct `root` user access. It also covers the use of WinSCP.
 - [Terminal Access Using COM Port](Terminal-Access-Using-COM-Port) is similar to the previous article, but uses a USB-C cable to access the Linux system.
-- [Filament Tips](Filament-Tips) contains a short collection of filament calibration information and should be used as a start point for Filament usage.
+
+## Printer Configuration and Updates
+
+These articles show how to update specific printer settings:
+- [Adjusting Bed Level Screws](Adjusting-Bed-Level-Screws) shows how to use the `SCREWS_TILT_CALCULATE` Klipper command with the Artillery SW-X4 Pro.
+- [Improved Beb Mesh Calibration](Improved-Beb-Mesh-Calibration): Shows how to configure Klipper to sample more points of your print bed to improve bed levelling issues.
+- [Fan Noise Reduction](Fan-Noise-Reduction) describes a couple of tips to reduce noise caused by fans.
 - [Writing an eMMC Image](Reflashing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
+- [Updating Linux Installation of Your Printer](Updating-Linux-Installation-of-Your-Printer) shows how to use SSH access to update Linux files and provide security updates to your device.
+- [Klipper Update](Klipper-Update): This article is based on the **Savvas Efstratiadis** Klipper update guide, but also shows how to update Klipper on the MCU.
+
+
+## More Information
+
+These are articles with general information:
 - [Under the Cover](Under-the-Cover) shows a collection of photos of the printer internal circuits.
 - [STM32 MCU Firmware Backup Using the SSH Terminal](STM32-MCU-Firmware-Backup-Using-the-SSH-Terminal) walks through the step of DFU access of the STM32 MCU.
-- [Fan Noise Reduction](Fan-Noise-Reduction) describes a couple of tips to reduce noise caused by fans.
-- [Adjusting Bed Level Screws](Adjusting-Bed-Level-Screws) shows how to use the `SCREWS_TILT_CALCULATE` Klipper command with the Artillery SW-X4 Pro.
+- [Filament Tips](Filament-Tips) contains a short annotation of filament calibration information and should be used as a start point for Filament usage.
 
 
 # Issues and Fixes
 
 This section collects my improvements to the original printer configuration.
 
-- [Nozzle Wipe and Purge Line Fix](Nozzle-Wipe-and-Purge-Line-Fix)
-- [Improved Beb Mesh Calibration](Improved-Beb-Mesh-Calibration)
-- [X Homing For Pause](X-Homing-For-Pause)
-- [The Inductive Z‐Probe](The-Inductive-Z‐Probe)
+- [Nozzle Wipe and Purge Line Fix](Nozzle-Wipe-and-Purge-Line-Fix) fixes the issue of cold hot-end during print start. THis affects users of OrcaSlicer.
+- [X Homing For Pause](X-Homing-For-Pause): Have you reached the end of a filament spool and print head stays straight over your model? Purging new plastic spool messes the current print object... Here is the solution!
+- [The Inductive Z‐Probe](The-Inductive-Z‐Probe): Improve your Z offset
 - [Unbrick Printer Having SSH Access](Unbrick-Printer-Having-SSH-access)
 
 

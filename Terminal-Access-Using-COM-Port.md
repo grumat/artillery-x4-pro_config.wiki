@@ -3,9 +3,11 @@ This article show an alternate way to SSH to access your Linux environment.
 
 # Initial Considerations
 
-This method is recommended to access your Linux without having network access. THe problem I noticed with this approach is that the default rate of the serial port is way too much, which is 1,500,000 BAUDs. What happens is that bytes are lost or read with error and some garbage may appear.
+This method is recommended to access your Linux without having network access. THe problem I noticed with this approach is that the default rate of the serial port is way too much, which is 1,500,000 BAUDs. What happens is that bytes are lost or read with error, because this speed is really unsupported by most USB-serial chips. 
 
 This could be the quality of my cable, but I fear that this is the limit of the CH340 Chip used on the serial interface.
+
+I have also successfully tested 115,200 BAUDs, which fixes this problem, but is quite slow. The problem is that no documentation that I read says that this should work, so I think this could be an *auto-baud-rate* feature of the RockChip.
 
 
 # Prerequisites
@@ -81,7 +83,7 @@ My advice here is use always the same USB port to avoid this issue.
 
 If you are a tinkerer you probably handle with many serial ports. A common issue happens when you surpasses the port "COM9". That means COM10, COM1, ...
 
-Because of a limitation of old DOS environment (a long way ago) COM ports are limited to 9. But Windows supports it in a another subtle way. You have to call it by it's Windows device name which is `\\.\COM10`, `\\.\COM11`, `\\.\COM12`, `\\.\COM13`, ...
+Because of a limitation of old DOS environment (a long time ago) COM ports are limited to 9. But Windows supports it in a another subtle way. You have to call it by it's Windows device name which is `\\.\COM10`, `\\.\COM11`, `\\.\COM12`, `\\.\COM13`, ...
 
 
 # Connection Using PuTTY
@@ -93,13 +95,13 @@ Open PuTTY and configure your connection like shown below:
 Import here:
 - Select first the **Serial** radio button
 - Type the name of your COM port. In my case `COM3`, but could be `COM4`, `COM5`, ...  `\\.\COM10`, `\\.\COM11`, ...
-- For the speed type `1500000` (attention: five `0`s)
+- For the speed type `115200` (you can alternatively try `1500000` &ndash; attention: five `0`s)
 
 To start the connection, click the **[Open]** button.
 
 You will see a black screen of the PuTTY terminal and no other messages. 
 
-> Actually the login prompt has happened a way ago and therefore you can't see the prompt.
+> Actually the login prompt has happened when boot finishes, therefore you can't see the prompt after this happened.
 
 User account is the Linux account, which is the same as on the SSH case. Type `mks`.
 The terminal should prompt for the password. Likewise, use `makerbase`.

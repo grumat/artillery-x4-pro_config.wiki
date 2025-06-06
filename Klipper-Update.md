@@ -1,4 +1,10 @@
-This article is partially based on the *Unofficial Klipper Update Guide* by **Savvas Efstratiadis** and introduces the MCU firmware update and UI deactivation for a seamless upgrade procedure.
+This article is partially based on the *Unofficial Klipper Update Guide* by **Savvas Efstratiadis** and introduces the MCU firmware update and UI service deactivation for a seamless upgrade procedure.
+
+# Advantages
+
+The *Klipper* update improves the **Input Shaping** algorithm, which should reduce mechanical artifacts on your prints. The calibration algorithm for this feature was also improved and modulates two frequencies during the sampling. This should improve the selection of the correction algorithm.
+
+[This changes are discussed here](https://www.reddit.com/r/klippers/comments/1h8pha8/did_input_shaper_changed_in_new_update/).
 
 # A Word of Warning
 
@@ -18,11 +24,20 @@ Note that the procedure explains how to perform a backup, so you are always able
 
 # Procedure
 
-TODO
+Before starting, erase all print jobs of your printer. One of the most common problem of this printer is that your print job area fills your storage space completely up to the point that the system cannot boot anymore. Note that this printer is delivered with only 8GB of flash memory, which is really far from ideal.
+
+The procedure shown on the next topics will affect the following services/applications:
+- Backup of `mks` user area, for crash recovery
+- Update the `kiauh` tool, which is the Klipper installer/updater script
+- Update the Klipper Platform, which includes:
+  - `fluidd` web interface service
+
+Start an SSH login, like described in [SSH Access](SSH-Access).
+
 
 ## Backup
 
-Enter `root` user, typing:
+Enter the `root` user domain, typing:
 
 ```sh
 sudo -i
@@ -36,45 +51,71 @@ systemctl stop klipper.service
 exit
 ```
 
+## Update Klipper Installation Tool
+
 As `mks` user:
 
 ```sh
  /home/mks/moonraker-env/bin/python3 -m pip install --upgrade pip
  rm /home/mks/moonraker/moonraker/components/file_manager/metadata.py
+```
+
+Run the update script:
+
+```sh
  ./kiauh/kiauh.sh
 ```
 
+> *During the use of this script, we update the services that cooperatively forms the Klipper Installation. The superuser account is needed sometimes and it asks for password. As always, type `makerbase`*
+
+The following should be displayed:
+
 ![kiauh-upgrade.jpg](images/kiauh-upgrade.jpg)
 
-Update.
+Proceed with the update by typing the "**Y**" key.
+
+## Klipper Platform Services Update
+
+Start the `kiauh`:
 
 ```sh
 ./kiauh/kiauh.sh
 ```
 
+The following menu should be displayed:
+
 ![kiauh-alpha.jpg](images/kiauh-alpha.jpg)
 
-Alpha? No [4]
+For our case we just need a regular use, so choose option **4)** by typing the "**4**" key.
+
+This will open the main menu, shown below:
 
 ![kiauh-menu.jpg](images/kiauh-menu.jpg)
 
-Update: [2]
+Because we want to update the services, we choose option **2)**.
 
-Be patient. Takes a long time.
+Be patient, it may take a long time to check all online versions. But then the following screen appears:
 
 ![kiauh-update.jpg](images/kiauh-update.jpg)
 
-Update `ffluid` pressing [4].
+First update `fluidd` by pressing "**4**".
+
+Exit this tool after the update.
 
 ![kiauh-ffluid.jpg](images/kiauh-ffluid.jpg)
 
-Now update Moonraker: press [2].
+As `mks` user type:
 
 ```sh
 cd /home/mks/moonraker-env
 ./bin/python3 -m pip install virtualenv --upgrade
 cd ..
+./kiauh/kiauh.sh
 ```
+
+Now update Moonraker: press "**2**" for the update menu and "**2**", again, to update moonraker.
+
+Exit this tool after the update.
 
 Update Klipper
 
