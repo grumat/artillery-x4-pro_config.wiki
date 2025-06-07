@@ -35,32 +35,110 @@ The procedure shown on the next topics will affect the following services/applic
 Start an SSH login, like described in [SSH Access](SSH-Access).
 
 
-## Backup
+## Enter Root User Domain
 
 Enter the `root` user domain, typing:
 
 ```sh
 sudo -i
-cd /home
-rsync -av mks/ backup
-apt update
-apt upgrade
-apt install python3-pip
-systemctl stop makerbase-client.service
-systemctl stop klipper.service
-exit
 ```
 
-## Update Klipper Installation Tool
+
+## Backup
+
+To backup your complete user settings, type:
+
+```sh
+cd /home
+rsync -av mks/ backup
+```
+
+
+## Fixing Linux Updates Repositories
+
+The current Linux distribution is no more supported, so we have to update repositories, suing the `root` user account:
+
+```sh
+nano /etc/apt/sources.list 
+```
+
+Within nano (the linux text editor) replace `deb.debian.org/debian` with `archive.debian.org/debian` in all entries. 
+
+The whole list will now look something like this:
+
+```sh
+deb http://archive.debian.org/debian buster main contrib non-free 
+#deb-src http://deb.debian.org/debian buster main contrib non-free 
+deb http://archive.debian.org/debian buster-updates main contrib non-free 
+#deb-src http://deb.debian.org/debian buster-updates main contrib non-free 
+deb http://archive.debian.org/debian buster-backports main contrib non-free 
+#deb-src http://deb.debian.org/debian buster-backports main contrib non-free 
+deb http://security.debian.org/ buster/updates main contrib non-free 
+#deb-src http://security.debian.org/ buster/updates main contrib non-free 
+```
+ 
+When completed, type Ctrl+X to exit, followed by typing Y to save, followed by **[Enter]** to keep the same filename. 
+
+
+## Update Linux
+
+As `root` user, lets update Linux:
+
+```sh
+apt update
+apt upgrade
+```
+
+Confirm updates whenever asked.
+
+
+## Install PIP3
+
+PIP is used to install python packages:
+
+```sh
+apt install python3-pip
+```
+
+
+## Stop UI Services
+
+Now we stop services so that the UI will not try to enter recovery mode:
+
+```sh
+systemctl stop makerbase-client.service
+systemctl stop klipper.service
+systemctl stop moonraker.service
+```
+
+## Preparation before upgrading Klipper
 
 As `mks` user:
 
 ```sh
- /home/mks/moonraker-env/bin/python3 -m pip install --upgrade pip
- rm /home/mks/moonraker/moonraker/components/file_manager/metadata.py
+/home/mks/moonraker-env/bin/python3 -m pip install --upgrade pip
+rm /home/mks/moonraker/moonraker/components/file_manager/metadata.py
+cd /home/mks/moonraker-env
+./bin/python3 -m pip install virtualenv --upgrade
+cd ..
+cd klippy-env/
+./bin/pip install virtualenv --upgrade
+cd ..
+rm /home/mks/klipper/klippy/configfile.py
+rm /home/mks/klipper/klippy/extras/fan.py
+rm /home/mks/klipper/klippy/extras/gcode_move.py
+rm /home/mks/klipper/klippy/extras/probe.py
+rm /home/mks/klipper/klippy/extras/resonance_tester.py
+rm /home/mks/klipper/klippy/extras/shaper_calibrate.py
+rm /home/mks/klipper/klippy/extras/virtual_sdcard.py
+rm /home/mks/klipper/klippy/gcode.py
+rm /home/mks/klipper/klippy/kinematics/extruder.py
+rm /home/mks/klipper/klippy/mcu.py
 ```
 
-Run the update script:
+## Update Klipper Installation Tool
+
+As `mks` user, run the update script:
 
 ```sh
  ./kiauh/kiauh.sh
@@ -73,6 +151,8 @@ The following should be displayed:
 ![kiauh-upgrade.jpg](images/kiauh-upgrade.jpg)
 
 Proceed with the update by typing the "**Y**" key.
+
+After it updates the tool it exits the script.
 
 ## Klipper Platform Services Update
 
@@ -107,40 +187,37 @@ Exit this tool after the update.
 As `mks` user type:
 
 ```sh
-cd /home/mks/moonraker-env
-./bin/python3 -m pip install virtualenv --upgrade
-cd ..
 ./kiauh/kiauh.sh
 ```
 
 Now update Moonraker: press "**2**" for the update menu and "**2**", again, to update moonraker.
 
-Exit this tool after the update.
-
-Update Klipper
-
-```sh
-rm /home/mks/klipper/klippy/configfile.py
-rm /home/mks/klipper/klippy/extras/fan.py
-rm /home/mks/klipper/klippy/extras/probe.py
-rm /home/mks/klipper/klippy/extras/resonance_tester.py
-rm /home/mks/klipper/klippy/extras/shaper_calibrate.py
-rm /home/mks/klipper/klippy/extras/virtual_sdcard.py
-rm /home/mks/klipper/klippy/gcode.py
-rm /home/mks/klipper/klippy/kinematics/extruder.py
-rm /home/mks/klipper/klippy/mcu.py
-```
+> Note that the script holds information on the web and it updates the screen **very slowly**.
 
 ![kiauh-moonraker.jpg](images/kiauh-moonraker.jpg)
 
-```sh
-cd klippy-env/
-./bin/pip install virtualenv --upgrade
-cd ..
-```
+After this press **4** to update `fluidd`.
+
+At last press **1** to update `Klipper` (expect long freezes during the update).
+
+Now we have to build firmware for both MCUs
 
 ```sh
 cd /home/mks/klipper
+make menuconfig
+```
+
+First the linux MCU:
+
+![firmware-linux.jpg](images/firmware-linux.jpg)
+
+```sh
+make flash
+```
+
+Now make firmware for the 2nd MCU:
+
+```sh
 make menuconfig
 ```
 
@@ -153,9 +230,14 @@ make
 Compiling
 
 ```sh
+mv ~/klipper.bin ~/klipper.artillery.bin
 cp out/klipper.bin ~/
 cd ..
 ```
+
+## Install Firmware on the MCU
+
+TODO: Verifying if this is really required... Seems that new Klipper is backwards compatible.
 
 ```sh
 sudo -i
@@ -183,6 +265,8 @@ Flash new firmware:
 dfu-util -a 0 -i 0 -s 0x08000000:0x10000 -D /home/mks/klipper.bin
 ```
 
+> IMPORTANT NOTICE: If you want to run the old firmware you have to downgrade the MCU firmware. The original image will freeze during boot. But this can be recovered even there, by the use of the Terminal connection.
+
 ```sh
 echo 1 > /sys/class/gpio/gpio86/value
 ```
@@ -195,39 +279,14 @@ echo 0 > /sys/class/gpio/gpio83/value
 echo 1 > /sys/class/gpio/gpio83/value
 ```
 
-Finally, you have to reenable your printer services, so you can use it in a normal way:
-
-```sh
-systemctl start klipper.service
-systemctl start moonraker.service
-systemctl start makerbase-client.service
-exit
-```
-
-```sh
-sudo nano /etc/apt/sources.list 
-```
-Within nano (the linux text editor) replace `deb.debian.org/debian` with `archive.debian.org/debian` in all entries. 
-
-The whole list will now look something like this:
-
-```sh
-deb http://archive.debian.org/debian buster main contrib non-free 
-#deb-src http://deb.debian.org/debian buster main contrib non-free 
-deb http://archive.debian.org/debian buster-updates main contrib non-free 
-#deb-src http://deb.debian.org/debian buster-updates main contrib non-free 
-deb http://archive.debian.org/debian buster-backports main contrib non-free 
-#deb-src http://deb.debian.org/debian buster-backports main contrib non-free 
-deb http://security.debian.org/ buster/updates main contrib non-free 
-#deb-src http://security.debian.org/ buster/updates main contrib non-free 
-```
- 
-When completed, type Ctrl+X to exit, followed by typing Y to save, followed by **[Enter]** to keep the same filename. 
+## Update Configuration
 
 ```sh
 cd ~/moonraker
 ./scripts/data-path-fix.sh
 ```
+
+Copy files for the UI panel:
 
 ```sh
 sudo -i
@@ -241,5 +300,36 @@ cp /home/mks/klipper/klippy/extras/resonance_tester.py .
 cp /home/mks/klipper/klippy/extras/shaper_calibrate.py .
 cp /home/mks/moonraker/moonraker/components/timelapse.py .
 cp /home/mks/klipper/klippy/extras/virtual_sdcard.py .
+```
+
+
+### Start Klipper
+
+Now start Klipper
+
+```sh
+systemctl start klipper.service
+systemctl start moonraker.service
+exit
+```
+
+Use the web interface to edit the configuration files. 
+You will see a series of errors. Lets fix them:
+
+- Edit `printers.cfg` and browse to the `[printer]` section. Add a `#` in front of `max_accel_to_decel: 5000`
+- Edit `moonraker.cfg`:
+  - Put a `#` for the `enable_debug_logging` key in section `[server]`
+  - Put a `#` for the `database_path` key in section `[database]`
+  - Put a `#` for the `config_path` key in section `[file_manager]`
+  - Put a `#` for the `log_path` key in section `[file_manager]`
+
+Save and restart Klipper.
+
+# Restarting Klipper
+
+Finally, you have to reenable your printer services, so you can use it in a normal way:
+
+```sh
+systemctl start makerbase-client.service
 ```
 

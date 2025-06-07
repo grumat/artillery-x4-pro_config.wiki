@@ -265,25 +265,40 @@ Type `makerbase` if it asks a password.
 
 If for any reason you don't have access to the network because of malfunctioning panel follow this brief instructions:
 
-Use your preferred editor to edit the `/etc/wpa_supplicant/wpa_supplicant-wlan0.conf`.
+Use your preferred editor to create/edit the `/etc/netplan/30-wifis-dhcp.yaml`.
 
 It should look like this:
 
 ```
-ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
-update_config=1
-country=GB
-
-network={
-	ssid="YOUR-SSID"
-	psk="wifi-password"
-	key_mgmt=WPA-PSK
-}
+network:
+  version: 2
+  renderer: networkd
+  wifis:
+    wlan0:
+      dhcp4: true
+      dhcp6: true
+      access-points:
+        "Your-SSID":
+          password: "your-password"
 ```
 
-Edit the `ssid` and `psk` lines and add the name of your WIFI network and the password to access it.
+Edit the `access-points` and `password` lines and add the name of your WIFI network and the password to access it.
 
 > Normally use `pico` or `nano` as text editor.
+
+Because Netplan requires exclusive root access:
+
+```sh
+chmod 600 /etc/netplan/*.yaml
+```
+
+The run:
+
+```sh
+netplan try
+```
+
+This should be enough to connect. Press `[ENTER]` to accept the configuration.
 
 
 ## Example 6: Rebooting Linux
