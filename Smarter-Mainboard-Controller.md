@@ -1,0 +1,1 @@
+This article shows a configuration that improves the functionality of the main-board Fan.
