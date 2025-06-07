@@ -9,9 +9,23 @@ This pictures shows how it is mounted:
 
 ![main-board-stepper-cabling.jpg](images/main-board-stepper-cabling.jpg)
 
-After this change, the following 
+After this change, the following events will activate the main-board fan:
+- Nozzle heater is turned on
+- Heat Bed heater is turned on
+- Any of the stepper drivers: X, Y or Z
+- The fan speed is driven at max speed as long as any motion/heating element is on
+- When all of these sources are turned off, the Main-board fan enters idle mode for 120 seconds.
+- In idle mode the fan runs in 80% of its power.
 
 
+# Applying Changes
+
+Use the [fluidd web interface]((Fluidd-Access)) to edit your `printer.cfg` file.
+
+- Locate the `[heater_fan section fan0]`; This is the one having `pin: PC7`. 
+- Comment the entire section out, by adding a `#` at the beginning of each line.
+
+Add the lines according to the example below:
 
 ```ini
 #fan for main board
