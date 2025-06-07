@@ -48,6 +48,7 @@ These articles show how to update specific printer settings:
 - [Improved Beb Mesh Calibration](Improved-Beb-Mesh-Calibration): Shows how to configure Klipper to sample more points of your print bed to improve bed levelling issues.
 - [Fan Noise Reduction](Fan-Noise-Reduction) describes a couple of tips to reduce noise caused by fans.
 - [Smarter Mainboard Controller](Smarter-Mainboard-Controller) show a way to reliably use the main-board controller fan, based on multiple sensors.
+- [Temperatures for Host and MCU](Temperatures-for-Host-and-MCU) describes how to add temperatures to the monitoring panel of your web interface.
 - [Writing an eMMC Image](Reflashing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
 - [Updating Linux Installation of Your Printer](Updating-Linux-Installation-of-Your-Printer) shows how to use SSH access to update Linux files and provide security updates to your device.
 - [Klipper Update](Klipper-Update): This article is based on the **Savvas Efstratiadis** Klipper update guide, but also shows how to update Klipper on the MCU.
