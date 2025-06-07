@@ -1,0 +1,1 @@
+This article adds temperatures for the Linux CPU and the MCU that handles all motion drivers.
