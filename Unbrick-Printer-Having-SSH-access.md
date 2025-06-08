@@ -14,14 +14,16 @@ I provided a copy extracted from the original image downloaded from the Artiller
 
 I've shared them in a Mega account and you should select the one that matches your printer model:
 
-- [Artillery SW4 Pro](https://mega.nz/file/Q1MGSRBI#sAiG7aycJ-9s8yX60CDkz71tmXBeGJ0KjXqQ9bfwupc): sw4pro-factory.tar.bz2
-- [Artillery SW4 Plus](https://mega.nz/file/col0HZoJ#KPEGS8pzVI_j11NUDvR2G2wiGgIjEKUtXsMo1GznJCc): sw4plus-factory.tar.bz2
+- [Artillery SW4 Pro](https://github.com/grumat/artillery-x4-pro_config/releases/download/User_Profiles/sw4pro-factory.tar.bz2): sw4pro-factory.tar.bz2
+- [Artillery SW4 Plus](https://github.com/grumat/artillery-x4-pro_config/releases/download/User_Profiles/sw4plus-factory.tar.bz2): sw4plus-factory.tar.bz2
 
 > On the **background** section below I described How I generated these files.
 
-## SSH Access
+## SSH or Serial Port Access
 
 Like the title already states. Please look at [this guide](SSH-Access).
+
+Alternatively you can use the [Terminal Access Using COM Port](Terminal-Access-Using-COM-Port).
 
 ## USB Flash Drive
 
