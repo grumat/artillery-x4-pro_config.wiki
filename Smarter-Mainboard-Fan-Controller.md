@@ -41,7 +41,6 @@ stepper: stepper_x,stepper_y,stepper_z
 #pin: PC7
 #shutdown_speed: 1
 #heater_temp: 45.0
-#fan_speed: 0.8
 ```
 
 At the end, restart Klipper so that changes takes effect.

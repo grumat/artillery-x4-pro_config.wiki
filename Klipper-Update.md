@@ -21,6 +21,18 @@ Note that the procedure explains how to perform a backup, so you are always able
 
 [Advanced SSH Access](Advanced-SSH-Access)
 
+For the sake of *documenting* the stuff you are doing, terminal commands have comments on the line stating with a `#`. This is only to help your understanding. You should type the fl=line with the command, ignoring the line with comment.
+
+So for example:
+```sh
+# Enter super-user domain
+sudo -i
+# Exit super user domain
+exit
+```
+
+You will type `sudo -i` when you want to enter the super-user domain and `exit` when you finish it.
+
 
 # Procedure
 
@@ -40,6 +52,7 @@ Start an SSH login, like described in [SSH Access](SSH-Access).
 Enter the `root` user domain, typing:
 
 ```sh
+# Enter super-user domain
 sudo -i
 ```
 
@@ -200,7 +213,9 @@ After this press **4** to update `fluidd`.
 
 At last press **1** to update `Klipper` (expect long freezes during the update).
 
-Now we have to build firmware for both MCUs
+Now we have to build firmware for both MCUs.
+
+The first MCU is only responsible for the Input shaping sensor and runs directly under Linux:
 
 ```sh
 cd /home/mks/klipper
@@ -212,22 +227,36 @@ First the linux MCU:
 ![firmware-linux.jpg](images/firmware-linux.jpg)
 
 ```sh
+# Build files and save it to your Linux system
 make flash
 ```
 
-Now make firmware for the 2nd MCU:
+The second CPU is reposnsible for almost any peripheral of your printer. Now make firmware for the 2nd MCU, like this:
 
 ```sh
+# Clean previous build files
+make clean
+# Enter configuration menu
 make menuconfig
 ```
 
 ![make-menuconfig.jpg](images/make-menuconfig.jpg)
 
+The settings are:
+- Microcontroller Architecture: STM32
+- Processor Model: STM32F401
+- Bootloader offset: No bootloader
+- Clock Reference: 8 MHz
+- Communication interface: PA11/PA12
+
 ```sh
+# build the firmware
 make
 ```
 
-Compiling
+This compiles the firmware but does not flash it to the µC.
+
+We save the original firmware and store the correct one;
 
 ```sh
 mv ~/klipper.bin ~/klipper.artillery.bin
@@ -237,15 +266,27 @@ cd ..
 
 ## Install Firmware on the MCU
 
-TODO: Verifying if this is really required... Seems that new Klipper is backwards compatible.
+Now read carefully. All tests I did, shows that there is no need to update the factory default firmware and everything seems to work fine.
+
+But for a true compatibility standard, I strongly recommend doing the steps on this chapter.
+
+If you are in doubt, consider the following:
+- Install for perfect compatibility
+- Install it to benefit from all recent bug fixes
+- Factory default software is not compatible with this firmware. It will freeze during boot.
+- You can always switch to the original firmware following the instructions on this chapter, even on a frozen printer, using the [Terminal Access](Terminal-Access-Using-COM-Port).
+
+Writing the new firmware goes like this:
 
 ```sh
+# Enter super-user domain
 sudo -i
+# Enable access to the GPIO pins
 echo out > /sys/class/gpio/gpio83/direction
 echo out > /sys/class/gpio/gpio86/direction
 ```
 
-Enter DFU mode
+Enter DFU mode, by toggling control line properly:
 
 ```sh
 echo 0 > /sys/class/gpio/gpio86/value
@@ -255,17 +296,23 @@ echo 0 > /sys/class/gpio/gpio83/value
 echo 1 > /sys/class/gpio/gpio83/value
 ```
 
+To list all detected DFU devices, type:
+
 ```sh
 dfu-util -l
 ```
 
-Flash new firmware:
+Expect at least one detected device.
+
+To flash new firmware, write the following command
 
 ```sh
 dfu-util -a 0 -i 0 -s 0x08000000:0x10000 -D /home/mks/klipper.bin
 ```
 
-> IMPORTANT NOTICE: If you want to run the old firmware you have to downgrade the MCU firmware. The original image will freeze during boot. But this can be recovered even there, by the use of the Terminal connection.
+> IMPORTANT NOTICE: If you want to run the old firmware you have to downgrade the MCU firmware. The original image will freeze during boot. But this can be recovered even there, by the use of the Terminal connection. Just repeat this steps on the factory firmware and restart your printer again.
+
+Now release the MCU from DFU mode:
 
 ```sh
 echo 1 > /sys/class/gpio/gpio86/value

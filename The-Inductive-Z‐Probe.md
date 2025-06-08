@@ -255,7 +255,7 @@ After the modification, the result looks like this:
 The sensor is at the bottom right of the printhead body.
 
 Another important settings you have to adjust after this rotation is the new probe offset position. Edit the `printer.cfg` file and search the `[probe]` section.  
-Because the sensor spot moved 6 mm in direction of the nozzle tip, change the `y_offset` parameter from **17** to **11**.
+Because the sensor spot moved 6 mm in direction of the nozzle tip, change the `y_offset` parameter from **17** to **14**.
 
 ```ini
 [probe]
@@ -576,7 +576,7 @@ In summary:
 - Fixed sensor offsets
 - Very slow speed (3 mm/s)
 - Increased lift speed (optional)
-- Average of 10 samples.
+- Average of up to 10 samples.
 
 
 # **APPENDIX 2:** Additional Resources

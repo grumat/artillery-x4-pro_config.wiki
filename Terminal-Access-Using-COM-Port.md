@@ -247,7 +247,7 @@ tmpfs            98M     0   98M   0% /run/user/0
 tmpfs            98M     0   98M   0% /run/user/1000
 ```
 
-So if you are doing crash recovery and your printer was frozen, I really hope this could help you. Now follow **Example 4** to enter root account and reboot your printer, following **Example 6**.
+So if you are doing crash recovery and your printer was frozen, I really hope this could help you. Now follow **Example 4** to enter root account and reboot your printer, following **Example 7**.
 
 
 ## Example 4: Activating root Account
@@ -301,7 +301,62 @@ netplan try
 This should be enough to connect. Press `[ENTER]` to accept the configuration.
 
 
-## Example 6: Rebooting Linux
+## Example 6: Reflashing MCU with the Original Firmware
+
+If you follow the [Klipper Update](Klipper-Update) article and for whatever reason wants to return to factory default installation, you have to reflash your eMMC with the Factory Image.
+
+As soon as you turn your printer on you printer will freeze on the boot screen, because the old Klipper doesn't want to play with a newer version of the MCU software. This isn't told anywhere; it just freezes.
+
+By using the USB-C cable and the terminal connection, you have access to your printer and the chance to recover the old firmware, following this steps:
+
+```sh
+# Enter super-user domain
+sudo -i
+# Enable access to the GPIO pins
+echo out > /sys/class/gpio/gpio83/direction
+echo out > /sys/class/gpio/gpio86/direction
+```
+
+Enter DFU mode, by toggling control line properly:
+
+```sh
+echo 0 > /sys/class/gpio/gpio86/value
+# Wait at at least 0.5 sec before commanding the next line
+echo 0 > /sys/class/gpio/gpio83/value
+# Wait at at least 0.5 sec before commanding the next line
+echo 1 > /sys/class/gpio/gpio83/value
+```
+
+```sh
+dfu-util -l
+```
+
+This should detect DFU devices.
+
+To flash the factory firmware, write the following command
+
+```sh
+dfu-util -a 0 -i 0 -s 0x08000000:0x10000 -D /home/mks/klipper.bin
+```
+
+To release the MCU from DFU mode, type the following command:
+
+```sh
+echo 1 > /sys/class/gpio/gpio86/value
+```
+
+Also reset the MCU, so it restart in normal run mode:
+
+```sh
+echo 0 > /sys/class/gpio/gpio83/value
+# Wait at at least 0.5 sec before commanding the next line
+echo 1 > /sys/class/gpio/gpio83/value
+```
+
+Now the factory default firmware is running. To properly continue, follow the Example 7 to reboot your printer.
+
+
+## Example 7: Rebooting Linux
 
 To finalize this article and because you don't have access to the boot messages using SSH I did a reboot using the terminal. As a root user the command is:
 
