@@ -1,0 +1,1 @@
+This article shows you how to migrate your entire 8GB setup to a new 32GB eMMC card.
