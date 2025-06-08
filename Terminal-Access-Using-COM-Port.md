@@ -232,7 +232,7 @@ df -h
 
 And we see how good was the improvement:
 
-```sh
+```
 Filesystem      Size  Used Avail Use% Mounted on
 udev            417M     0  417M   0% /dev
 tmpfs            98M   11M   88M  11% /run
@@ -265,40 +265,27 @@ Type `makerbase` if it asks a password.
 
 If for any reason you don't have access to the network because of malfunctioning panel follow this brief instructions:
 
-Use your preferred editor to create/edit the `/etc/netplan/30-wifis-dhcp.yaml`.
+Use your preferred editor to create/edit the `/etc/wpa_supplicant/wpa_supplicant-wlan0.conf`.
 
 It should look like this:
 
 ```
-network:
-  version: 2
-  renderer: networkd
-  wifis:
-    wlan0:
-      dhcp4: true
-      dhcp6: true
-      access-points:
-        "Your-SSID":
-          password: "your-password"
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+country=GB
+
+network={
+	ssid="YT"
+	psk="YunTu88888"
+  key_mgmt=WPA-PSK
+}
 ```
 
-Edit the `access-points` and `password` lines and add the name of your WIFI network and the password to access it.
+Edit the `ssid` and `psk` lines and inform the name of your WIFI network and the password to access it.
 
 > Normally use `pico` or `nano` as text editor.
 
-Because Netplan requires exclusive root access:
-
-```sh
-chmod 600 /etc/netplan/*.yaml
-```
-
-The run:
-
-```sh
-netplan try
-```
-
-This should be enough to connect. Press `[ENTER]` to accept the configuration.
+This should be enough to connect. Go to **Example 7** to reboot your printer, so that changes can take effect.
 
 
 ## Example 6: Reflashing MCU with the Original Firmware

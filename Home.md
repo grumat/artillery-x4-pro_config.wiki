@@ -50,11 +50,12 @@ These articles show how to update specific printer settings:
 - [Smarter Mainboard Fan Controller](Smarter-Mainboard-Fan-Controller) show a way to reliably use the main-board controller fan, based on multiple sensors.
 - [Temperatures for Host and MCU](Temperatures-for-Host-and-MCU) describes how to add temperatures to the monitoring panel of your web interface.
 - [PID Calibration](PID-Calibration): An article showing how to improve nozzle temperature regulation.
-- [Writing an eMMC Image](Reflashing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
 
-## Printer OS Updates
+## Printer OS Updates and Low-Level Configuration
 
 These articles show how to update printer OS and services:
+- [Writing an eMMC Image](Reflashing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
+- [Migrating-to-a-32GB-eMMC](Migrating-to-a-32GB-eMMC) shows you how to copy your original firmware to a new 32GB card.
 - [Updating Linux Installation of Your Printer](Updating-Linux-Installation-of-Your-Printer) shows how to use SSH access to update Linux files and provide security updates to your device.
 - [Klipper Update](Klipper-Update): This article is based on the **Savvas Efstratiadis** Klipper update guide, but also shows how to update Klipper on the MCU.
 
