@@ -9,6 +9,19 @@ The chances that I had to touch the cold end heat-sink was clear to me that it i
 So, I am pretty sure that we can reduce the speed to benefit from reduced noise levels.
 
 
+## A Fan Channel for the Main Board
+
+The first suggestion is to print a fan channel for your main board. This channel concentrates the air flow over the step motor drivers, increasing cooling efficiency.
+
+![fan-channel.jpg](images/fan-channel.jpg)
+
+Print this using PETG or even PLA. It should attach to your 40x40x20 mm fan that cools the main board. 
+
+There are two ways to fix it:
+- In my printer the original screws are long enough to use two nuts to hold the model into place. 
+- Alternative is to use at least two self tapping screw for plastic use. One at each side. The model provides 4 holes, but just two proved to be enough.
+
+
 # Important information
 
 The fan responsible for blowing the heat on the cold end is crucial for your print performance. If this part fails you will get a terrible clog on your hot-end that is almost impossible to clean. 
