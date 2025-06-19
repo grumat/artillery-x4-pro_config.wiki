@@ -1,5 +1,12 @@
 This article covers some settings that helps reducing noise.
 
+## Changes History:
+
+| Date       | Changes Description |
+|------------|---------------------|
+| 2025-06-19 | Main-board and cold end fan pins were swapped. |
+
+
 # General Information
 
 Fans are used to reduce temperatures on your printer. I have the feeling that these printers use too powerful fans. For example, Artillery released a new hot end, which seems not to have such a big heat-sink as the original one. Besides the original uses a black aluminum, which is known for improved thermal dissipation.
@@ -37,7 +44,7 @@ Make sure to check this fan periodically for dust. Because it is tiny fan, it te
 
 Use the [fluidd web interface]((Fluidd-Access)) to edit your `printer.cfg` file.
 
-- Locate the `[heater_fan section fan0]`; This is the one having `pin: PC7`. 
+- Locate the `[heater_fan fan2]` section; This is the one having `pin: PC9`. 
 - Rename it to `[heater_fan mainboard_fan]`. 
 - Update the comment at the start of the section with `#fan for main board`.
 - Add a `fan_speed: 0.8` line.
@@ -47,30 +54,35 @@ The final result should look like this:
 ```ini
 #fan for main board
 [heater_fan mainboard_fan]
-pin: PC7
+pin: PC9
 shutdown_speed: 1
-heater_temp: 45.0
 fan_speed: 0.8
 ```
 
-## Cold End Fan
+> *Note that the default settings for this fan assigns the extruder with this fan, which does not makes much sense at all. For an optimized approach look at the* [Smarter Mainboard Fan Controller](Smarter-Mainboard-Fan-Controller) *article.*
+
+## Heatbreak Cooling Fan
 
 Use the [fluidd web interface]((Fluidd-Access)) to edit your `printer.cfg` file.
 
-- Locate the `[heater_fan section fan2]`; This is the one having `pin: PC9`. 
-- Rename it to `[heater_fan cold_end_fan]`. 
+- Locate the `[heater_fan fan0]` section; This is the one having `pin: PC7`. 
+- Rename it to `[heater_fan heatbreak_cooling_fan]`. 
 - Update the comment at the start of the section with `#fan for cold end`.
-- Add a `fan_speed: 0.8` line.
+- Add a `fan_speed: 0.9` line.  
+  *If you print only in PLA and PETG you can reduce this even more, like `fan_speed: 0.8`.*
 
 The final result should look like this:
 
 ```ini
 #fan for cold end
-[heater_fan cold_end_fan]
-pin: PC9
+[heater_fan heatbreak_cooling_fan]
+pin: PC7
 shutdown_speed: 1
-fan_speed: 0.8
+heater_temp: 45.0
+fan_speed: 0.9
 ```
+
+# Fluidd Interface
 
 Notice that I changed the name stored in brackets. This way, **fluidd** will show friendlier names on the web interface:
 
