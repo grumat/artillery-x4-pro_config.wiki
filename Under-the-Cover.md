@@ -80,3 +80,9 @@ Detail of the installation of the **Resonance Compensation Sensor**:
 
 > TODO
 
+
+# Print Head Connectors
+
+Because many connecors have the same size it is possible to accidentally swap them. This picture shows the function of each connector:
+
+![ph-pcb-connectors.jpg](images/ph-pcb-connectors.jpg)
