@@ -55,7 +55,7 @@ These articles show how to update specific printer settings:
 
 These articles show how to update printer OS and services:
 - [Writing an eMMC Image](Reflashing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
-- [Migrating-to-a-32GB-eMMC](Migrating-to-a-32GB-eMMC) shows you how to copy your original firmware to a new 32GB card.
+- [Migrating to a 32GB eMMC](Migrating-to-a-32GB-eMMC) shows you how to copy your original firmware to a new 32GB card.
 - [Updating Linux Installation of Your Printer](Updating-Linux-Installation-of-Your-Printer) shows how to use SSH access to update Linux files and provide security updates to your device.
 - [Klipper Update](Klipper-Update): This article is based on the **Savvas Efstratiadis** Klipper update guide, but also shows how to update Klipper on the MCU.
 
@@ -72,7 +72,8 @@ These are articles with general information:
 
 This section collects my improvements to the original printer configuration.
 
-- [Nozzle Wipe and Purge Line Fix](Nozzle-Wipe-and-Purge-Line-Fix) fixes the issue of cold hot-end during print start. THis affects users of OrcaSlicer.
+- [Automatic Unbrick Tool](Automatic-Unbrick-Tool) describes an automatic printer unbrick tool developed by myself.
+- [Nozzle Wipe and Purge Line Fix](Nozzle-Wipe-and-Purge-Line-Fix) fixes the issue of cold hot-end during print start. This affects users of OrcaSlicer.
 - [X Homing For Pause](X-Homing-For-Pause): Have you reached the end of a filament spool and print head stays straight over your model? Purging new plastic spool messes the current print object... Here is the solution!
 - [The Inductive Z‐Probe](The-Inductive-Z‐Probe): Improve your Z offset
 - [Unbrick Printer Having SSH Access](Unbrick-Printer-Having-SSH-access)
