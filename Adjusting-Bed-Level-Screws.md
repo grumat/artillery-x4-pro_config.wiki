@@ -1,5 +1,11 @@
 This article describes a semi-automated way to calibrate the screws for the Artillery Sidewinder X4 Pro (not S1).
 
+## Changes History:
+
+| Date       | Changes Description |
+|------------|---------------------|
+| 2025-06-27 | Fixed settings for the X4-Plus. |
+
 # Background Information
 
 The SW-X4 Pro and Plus have the possibility to adjust the bed tilt through the 4 screws that levels the bed.  
@@ -92,14 +98,20 @@ I don't own a X4 Plus and cannot confirm if the values are exact, but considerin
 
 ```ini
 [screws_tilt_adjust]
-screw1: 60, 19
-screw1_name: front left
-screw2: 290, 19
-screw2_name: front right
-screw3: 290, 236
-screw3_name: rear right
-screw4: 60, 236
-screw4_name: rear left
+screw1: 170, 147
+screw1_name: center
+screw2: 42, 17
+screw2_name: front left
+screw3: 292, 17
+screw3_name: front right
+screw4: 292, 147
+screw4_name: center right
+screw5: 292, 277
+screw5_name: rear right
+screw6: 42, 277
+screw6_name: rear left
+screw7: 42, 147
+screw7_name: center left
 screw_thread: CW-M4
 ```
 
@@ -112,14 +124,20 @@ I don't own a X4 Plus and cannot confirm if the values are exact, but considerin
 
 ```ini
 [screws_tilt_adjust]
-screw1: 60, 25
-screw1_name: front left
-screw2: 290, 25
-screw2_name: front right
-screw3: 290, 255
-screw3_name: rear right
-screw4: 60, 255
-screw4_name: rear left
+screw1: 170, 155
+screw1_name: center
+screw2: 42, 25
+screw2_name: front left
+screw3: 292, 25
+screw3_name: front right
+screw4: 292, 155
+screw4_name: center right
+screw5: 292, 285
+screw5_name: rear right
+screw6: 42, 285
+screw6_name: rear left
+screw7: 42, 155
+screw7_name: center left
 screw_thread: CW-M4
 ```
 

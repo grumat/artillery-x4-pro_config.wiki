@@ -14,7 +14,7 @@ After applying the changes proposed on this article you will get the following i
 
 Use the [fluidd web interface]((Fluidd-Access)) to edit your `printer.cfg` file.
 
-- Locate the `[heater_fan ...]`; This is the one having `pin: PC9`. 
+- Locate the `[heater_fan ...]`; This is the one having `pin: PC7`. 
 - Move cursor down up to a empty line, before the next section.
 
 Add the lines according to the example below:
