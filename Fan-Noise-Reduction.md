@@ -88,3 +88,107 @@ Notice that I changed the name stored in brackets. This way, **fluidd** will sho
 
 ![renamed-fans.jpg](images/renamed-fans.jpg)
 
+
+# Appendix: Original Supplier Links
+
+My advice for improved noise reduction, is to buy from other suppliers. For example, I bought a 
+Sunon MagLev KDE2404PKVX, which produces a lower frequency noise than the original and reduces the noise level quite a lot. The single only issue is that the auto start circuit of this unit does not allow PWM control. So you can only run it at 100%.
+
+The intentionof this section is to provide consistent specification for the factory default parts, since specification from sites like AliExpress are at the most, very poor.
+
+Although I found the supplier, the exact part numbers didn't match. So I am unable to define if these are ball or sleeve bearing models. It could be a case that a special batch was made for Artillery. 
+
+
+## Heatbreak fan (XD3010D24M)
+
+Link: [http://www.lxsfan.com/?products_87/438.html](http://www.lxsfan.com/?products_87/438.html)
+
+Buy: [https://eu.artillery3d.com/products/x4-pro-3010-heatsink-block-fan](https://eu.artillery3d.com/products/x4-pro-3010-heatsink-block-fan)
+
+- Bearing System: Unknown (possibly dual ball)
+- VDC: 24V
+- A: 0.10
+- RPM: 9000 (M-Model)
+- Air Flow: 4.3 CFM
+- Air Pressure: 4.3 mmH2O
+- Noise Level: 27 dBA
+- Weight: 8.5g
+
+### Gdstime Alternative (GDA3010)
+
+Link: [http://gdstime.com/pro1/62.html](http://gdstime.com/pro1/62.html)
+
+Buy: Search AliExpress
+
+- Bearing System: Dual Ball
+- VDC: 24V
+- A: 0.06
+- RPM: 12000 (M-Model)
+- Air Flow: 4.7 CFM
+- Air Pressure: 11.9 mmH2O
+- Noise Level: 27.5 dBA
+- Weight: 8g
+
+
+
+## Main board fan (XD4020D24M)
+
+Link: [http://www.lxsfan.com/?products_87/445.html](http://www.lxsfan.com/?products_87/445.html)
+
+Buy: [https://eu.artillery3d.com/collections/accessories](https://eu.artillery3d.com/collections/accessories)
+
+- Bearing System: Unknown (possibly dual ball)
+- VDC: 24V
+- A: 0.09 (lxs) / 0.10 (Artillery)
+- RPM: 8000 (D-Model)
+- Air Flow: 8.5 CFM
+- Air Pressure: 6.8 mmH2O
+- Noise Level: 33 dBA
+- Weight: 29g
+
+### Sunon Alternative (KDE2404PKVX)
+
+Link: [http://www.lxsfan.com/?products_87/445.html](http://www.lxsfan.com/?products_87/445.html)
+
+**WARNING!** No PWM support. Set `fan_speed: 1.0` in `printer.cfg`.
+
+- Bearing System: VAPO
+- VDC: 24V
+- A: 0.064
+- RPM: 8200
+- Air Flow: 10.8 CFM
+- Air Pressure: 6.8 mmH2O
+- Noise Level: 27.5 dBA
+- Weight: 31g
+
+
+
+## Part Cooling (EFC-05C-24H)
+
+Approximate Link: [http://www.hxrfan.com/en/product/620.html](http://www.hxrfan.com/en/product/620.html) (Contains a table to decode the part number)
+
+Buy: [https://eu.artillery3d.com/products/x4-5015-blower-fan](https://eu.artillery3d.com/products/x4-5015-blower-fan)
+
+- Bearing System: Dual Ball
+- VDC: 24V
+- A: ?
+- RPM: ?
+- Air Flow: ? CFM
+- Air Pressure: ? mmH2O
+- Noise Level: ? dBA
+- Weight: ?
+
+
+### Part Cooling (GDB5015)
+
+Approximate Link: [http://gdstime.com/list_45/73.html](http://gdstime.com/list_45/73.html)
+
+- Bearing System: Ball
+- VDC: 24V
+- A: 0.14
+- RPM: 8000
+- Air Flow: 5.43 CFM
+- Air Pressure: 355 mmH2O
+- Noise Level: 48 dBA
+- Weight: 28g
+
