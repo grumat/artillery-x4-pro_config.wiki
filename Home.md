@@ -51,10 +51,17 @@ These articles show how to update specific printer settings:
 - [Temperatures for Host and MCU](Temperatures-for-Host-and-MCU) describes how to add temperatures to the monitoring panel of your web interface.
 - [PID Calibration](PID-Calibration): An article showing how to improve nozzle temperature regulation.
 
+## Printer MODs
+
+In this section you will find some suggested printer modifications:
+- [Fan Duct to Improve Stepper Drivers Cooling](Fan-Duct-to-Improve-Stepper-Drivers-Cooling): describes a simple modification that improves stepper drivers cooling.
+- [Adding an Additional USB Connection](Adding-an-Additional-USB-Connection): describes the steps on how to add an additional USB 2.0 connector to your printer.
+- [Noise Reduction Modifications](Noise-Reduction-Modifications): is an article that describes how to use noise dampening elements to reduce noise levels up to 10dBA.
+
 ## Printer OS Updates and Low-Level Configuration
 
 These articles show how to update printer OS and services:
-- [Writing an eMMC Image](Reflashing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
+- [Writing an eMMC Image](Writing-eMMC-Firmware) describes how to write an image file to unbrick your printer, if needed.
 - [Migrating to a 32GB eMMC](Migrating-to-a-32GB-eMMC) shows you how to copy your original firmware to a new 32GB card.
 - [Updating Linux Installation of Your Printer](Updating-Linux-Installation-of-Your-Printer) shows how to use SSH access to update Linux files and provide security updates to your device.
 - [Klipper Update](Klipper-Update): This article is based on the **Savvas Efstratiadis** Klipper update guide, but also shows how to update Klipper on the MCU.
