@@ -1,0 +1,1 @@
+This article shows you how to add an additional USB 2.0 connection to your printer.
