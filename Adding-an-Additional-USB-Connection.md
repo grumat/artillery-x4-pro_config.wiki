@@ -20,3 +20,4 @@ This is the location for the USB cable terminal:
 
 > Note that this picture just show where it fits. The pin-out is still unmodified in this particular picture.
 
+[USB Female Terminal Data Line PH2.0 4P, 1500mm](https://www.aliexpress.com/item/1005008432970087.html?spm=a2g0o.order_list.order_list_main.17.246d18028bQpQr)

@@ -2,3 +2,5 @@ This article describes a simple modification that improves stepper drivers cooli
 
 # TODO
 
+
+![fan-channel.jpg](images/fan-channel.jpg)
