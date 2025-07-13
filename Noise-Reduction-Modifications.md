@@ -25,3 +25,8 @@ The printer over:
 
 ![](images/damping-cover.jpg)
 
+before closing, add some sound-absorbing fabric:
+
+![](images/damping-sound-absorbing-fabric.jpg)
+
+
