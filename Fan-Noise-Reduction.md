@@ -5,6 +5,7 @@ This article covers some settings that helps reducing noise.
 | Date       | Changes Description |
 |------------|---------------------|
 | 2025-06-19 | Main-board and cold end fan pins were swapped. |
+| 2025-07-14 | Moved fan duct stuff to dedicated article. |
 
 
 # General Information
@@ -16,26 +17,18 @@ The chances that I had to touch the cold end heat-sink was clear to me that it i
 So, I am pretty sure that we can reduce the speed to benefit from reduced noise levels.
 
 
-## A Fan Channel for the Main Board
+## A Fan Duct for the Main Board
 
-The first suggestion is to print a fan channel for your main board. This channel concentrates the air flow over the step motor drivers, increasing cooling efficiency.
-
-![fan-channel.jpg](images/fan-channel.jpg)
-
-Print this using PETG or even PLA. It should attach to your 40x40x20 mm fan that cools the main board. 
-
-There are two ways to fix it:
-- In my printer the original screws are long enough to use two nuts to hold the model into place. 
-- Alternative is to use at least two self tapping screw for plastic use. One at each side. The model provides 4 holes, but just two proved to be enough.
+Please take a look at the [Fan Duct to Improve Stepper Drivers Cooling](Fan-Duct-to-Improve-Stepper-Drivers-Cooling) article on a mod that provides a more optimized cooling for your stepper drivers. By mounting a fan duct you can reduce fan speeds and still operate drivers in a safe temperature.
 
 
-# Important information
+# Important Information
 
 The fan responsible for blowing the heat on the cold end is crucial for your print performance. If this part fails you will get a terrible clog on your hot-end that is almost impossible to clean. 
 
-One common mistake is to turn your printer off after the part is done. You cannot do this, because if the heat melts filament inside the cold end then you are done.
+One common mistake is to turn your printer off immediately after the part is done. Please don't do that, because if the heat spreads to the cold end and melts filament inside it you will have hard times unclogging it and even need to buy a new hot-end, specially if you don't have the equipment to release the clog.
 
-Make sure to check this fan periodically for dust. Because it is tiny fan, it tends to rapidly accumulate dust. Keep it clean!
+Make sure to check this fan periodically for dust. Because it is a tiny fan, it tends to rapidly accumulate dust. Keep it clean!
 
 
 # Applying Changes
