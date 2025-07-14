@@ -1,5 +1,11 @@
 This article is partially based on the *Unofficial Klipper Update Guide* by **Savvas Efstratiadis** and introduces the MCU firmware update and UI service deactivation for a seamless upgrade procedure.
 
+----
+
+<big>***Important!** Please look at my [sourceforge.net](https://sourceforge.net/projects/artillery-sw-x4-klipper-images/) repository for ready made images.*</big>
+
+----
+
 # Advantages
 
 The *Klipper* update improves the **Input Shaping** algorithm, which should reduce mechanical artifacts on your prints. The calibration algorithm for this feature was also improved and modulates two frequencies during the sampling. This should improve the selection of the correction algorithm.
