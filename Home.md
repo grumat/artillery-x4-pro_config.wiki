@@ -83,6 +83,6 @@ This section collects my improvements to the original printer configuration.
 - [Nozzle Wipe and Purge Line Fix](Nozzle-Wipe-and-Purge-Line-Fix) fixes the issue of cold hot-end during print start. This affects users of OrcaSlicer.
 - [X Homing For Pause](X-Homing-For-Pause): Have you reached the end of a filament spool and print head stays straight over your model? Purging new plastic spool messes the current print object... Here is the solution!
 - [The Inductive Z‐Probe](The-Inductive-Z‐Probe): Improve your Z offset
-- [Unbrick Printer Having SSH Access](Unbrick-Printer-Having-SSH-access)
+- [Unbrick Printer Having SSH Access](Unbrick-Printer-Having-SSH-access): Uses a clone version of Artillery installation to recover the printer
 
 

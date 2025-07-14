@@ -23,7 +23,7 @@ PID_CALIBRATE HEATER=extruder TARGET=220
 
 This should look like this:
 
-![](images/pid-calibration.jpg)
+![pid-calibration.jpg](images/pid-calibration.jpg)
 
 Then press **[Send]** to execute the command.
 

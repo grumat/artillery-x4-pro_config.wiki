@@ -5,6 +5,7 @@ This article covers some settings that helps reducing noise.
 | Date       | Changes Description |
 |------------|---------------------|
 | 2025-06-19 | Main-board and cold end fan pins were swapped. |
+| 2025-06-29 | Added fan supplier information. |
 | 2025-07-14 | Moved fan duct stuff to dedicated article. |
 
 
@@ -35,7 +36,7 @@ Make sure to check this fan periodically for dust. Because it is a tiny fan, it 
 
 ## Mainboard Fan
 
-Use the [fluidd web interface]((Fluidd-Access)) to edit your `printer.cfg` file.
+Use the [Fluidd Access](Fluidd-Access) to edit your `printer.cfg` file.
 
 - Locate the `[heater_fan fan2]` section; This is the one having `pin: PC9`. 
 - Rename it to `[heater_fan mainboard_fan]`. 
@@ -56,7 +57,7 @@ fan_speed: 0.8
 
 ## Heatbreak Cooling Fan
 
-Use the [fluidd web interface]((Fluidd-Access)) to edit your `printer.cfg` file.
+Use the [Fluidd Access](Fluidd-Access) to edit your `printer.cfg` file.
 
 - Locate the `[heater_fan fan0]` section; This is the one having `pin: PC7`. 
 - Rename it to `[heater_fan heatbreak_cooling_fan]`. 
