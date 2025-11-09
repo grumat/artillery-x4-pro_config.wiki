@@ -92,7 +92,7 @@ deb http://archive.debian.org/debian buster-updates main contrib non-free
 #deb-src http://deb.debian.org/debian buster-updates main contrib non-free 
 deb http://archive.debian.org/debian buster-backports main contrib non-free 
 #deb-src http://deb.debian.org/debian buster-backports main contrib non-free 
-deb http://security.debian.org/ buster/updates main contrib non-free 
+deb http://archive.debian.org/debian-security buster/updates main contrib non-free 
 #deb-src http://security.debian.org/ buster/updates main contrib non-free 
 ```
  
