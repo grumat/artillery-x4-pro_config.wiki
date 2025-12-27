@@ -71,6 +71,7 @@ These articles show how to update printer OS and services:
 
 These are articles with general information:
 - [Under the Cover](Under-the-Cover) shows a collection of photos of the printer internal circuits.
+- [Mainboard MCU Pinout](Mainboard-MCU-Pinout) documents the mainboard pinout.
 - [STM32 MCU Firmware Backup Using the SSH Terminal](STM32-MCU-Firmware-Backup-Using-the-SSH-Terminal) walks through the step of DFU access of the STM32 MCU.
 - [Filament Tips](Filament-Tips) contains a short annotation of filament calibration information and should be used as a start point for Filament usage.
 
