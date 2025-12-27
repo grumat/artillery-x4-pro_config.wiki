@@ -15,7 +15,7 @@ Although not so complicated, manual adjustments require you to gain *mechanical 
 # My Setup
 
 The information provided here is based on the following versions:
-- OrcaSlicer 2.3.0
+- OrcaSlicer 2.3.1
 - Artillery SW4-Pro firmware 1.5.3
 
 
