@@ -1,1 +1,0 @@
-This article describes the outstanding improvement when using the Panasonic Inductive Z-Probe.
