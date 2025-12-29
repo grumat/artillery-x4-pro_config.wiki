@@ -26,8 +26,10 @@ By adding two types of capacitors in parallel with the sensor's power supply, we
 
 Open the print head cover and locate the connector for the **Baolsen N3F-H4NB** (or compatible) proximity sensor. You need to identify the **VCC (Positive)** and **GND (Ground)** wires.
 
-> 
-> **Warning:** Double-check your printer’s specific wiring diagram before soldering, as colors can vary between batches.
+![ph-board-front.jpg](images/ph-board-front.jpg)
+
+*Inductive sensor, with pins marked 24V, NC, Z+S and Z+G*
+
 
 ### 2. Preparing the Capacitors
 
@@ -36,12 +38,18 @@ Solder the ceramic capacitor and the electrolytic capacitor in parallel.
 - **Crucial:** Electrolytic capacitors are polarized. The negative side (usually marked with a stripe) must go to **GND**, and the positive side to **VCC**.
 - Ceramic capacitors are not polarized and can be oriented either way.
 
+![sensor-filter-caps.jpg](images/sensor-filter-caps.jpg)
+
+*In this picture my solution using only ceramic caps*
+
 ### 3. Soldering to the Print Head Board
 
 You can either solder the capacitors directly to the pins on the back of the print head PCB or splice them into the sensor's wiring harness.
 
 - Ensure the solder joints are "shiny" and solid (no cold joints).
 - Keep the leads as short as possible to minimize the "antenna effect" which can pick up more noise.
+
+![ph-board-with-filter.jpg](images/ph-board-with-filter.jpg)
 
 ### 4. Insulating and Securing
 

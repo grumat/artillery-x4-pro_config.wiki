@@ -83,7 +83,10 @@ This section collects my improvements to the original printer configuration.
 - [Automatic Unbrick Tool](Automatic-Unbrick-Tool) describes an automatic printer unbrick tool developed by myself.
 - [Nozzle Wipe and Purge Line Fix](Nozzle-Wipe-and-Purge-Line-Fix) fixes the issue of cold hot-end during print start. This affects users of OrcaSlicer.
 - [X Homing For Pause](X-Homing-For-Pause): Have you reached the end of a filament spool and print head stays straight over your model? Purging new plastic spool messes the current print object... Here is the solution!
-- [The Inductive Z‐Probe](The-Inductive-Z‐Probe): Improve your Z offset
+- [Z-Offset - Master Roadmap](Z‐Offset-‐-Master-Roadmap) Achieving Sub-Micron Precision on the Artillery SideWinder X4
+  - [The Inductive Z‐Probe](The-Inductive-Z‐Probe): Improve your Z offset
+  - [Tweak 5: Installing Filter Capacitors](Tweak-5-‐-Installing-Filter-Capacitors)
+  - [Continuation ‐ The Professional Upgrade (Panasonic-GX‐H12A)](Continuation-‐-The-Professional-Upgrade-(Panasonic-GX‐H12A)): Moving beyond the limits of generic sensors to industrial-grade precision.
 - [Unbrick Printer Having SSH Access](Unbrick-Printer-Having-SSH-access): Uses a clone version of Artillery installation to recover the printer
 
 
