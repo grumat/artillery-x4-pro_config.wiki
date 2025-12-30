@@ -4,7 +4,7 @@
 
 ## Introduction
 
-After implementing the six tweaks outlined in our previous guide, the stock **Baolsen N3F-H4NB** sensor reached its physical ceiling. While electrical filtering and software adjustments stabilized the baseline, the inherent noise of the factory hardware remained.
+After implementing the six tweaks outlined in our previous guide, a half year ago, the stock **Baolsen N3F-H4NB** sensor reached its physical ceiling. While electrical filtering and software adjustments stabilized the baseline, the inherent noise of the factory hardware remained.
 
 By replacing the factory sensor with a **Panasonic GX-H12A**, we move from hobbyist-level repeatability to industrial precision.
 
@@ -26,7 +26,7 @@ Choosing the "A" variant was a deliberate engineering choice. In an NPN configur
 To ensure the comparison was accurate, I re-tested the printer with the original "Tweak 5" (Filter Capacitors) to establish a modern baseline before installing the Panasonic sensor. **Phase 3** (Heat bed and Nozzle active) remains our most important metric.
 
 | **Metric** | **Baolsen + Tweaks (Baseline)** | **Panasonic GX-H12A** |
-| --- | --- | --- |
+| --- |:---:|:---:|
 | **Phase 3 StdDev** | $3.27 \mu m$ | **$0.68 \mu m$** |
 | **Phase 3 Range (Diff)** | $10.59 \mu m$ | **$1.66 \mu m$** |
 
@@ -71,6 +71,14 @@ By moving to a Normally Open (NO) sensor, we lose the native "broken wire" fail-
 
 The Panasonic GX-H12A upgrade is the final word in Z-axis reliability for the Artillery X4. By combining superior Japanese hardware with the electrical filtering of Tweak 5, the printer achieves sub-micron precision, making the Z-offset "set it and forget it" for the life of the machine.
 
+### Performance of Baolsen Sensor (Factory Default)
+
+![probe_accuracy_baolsen.jpg](https://sourceforge.net/p/artillery-sw-x4-klipper-images/code/ci/master/tree/wiki/images/probe_accuracy_baolsen.jpg?format=raw)
+
+### Performance of Panasonic Sensor
+
+![probe_accuracy_panasonic.jpg](https://sourceforge.net/p/artillery-sw-x4-klipper-images/code/ci/master/tree/wiki/images/probe_accuracy_panasonic.jpg?format=raw)
+
 
 * * *
 
@@ -104,10 +112,10 @@ Avoid generic marketplace listings that use "GX-H12A" as a keyword for cheap clo
 
 | Source | Link/Search Term | Notes |
 | --- | --- | --- |
-| **Digi-Key** | <link-block _nghost-ng-c2006642325="" class="ng-star-inserted"><a _ngcontent-ng-c2006642325="" target="_blank" rel="noopener" externallink="" _nghost-ng-c3711450502="" jslog="197247;track:generic_click,impression,attention;BardVeMetadataKey:[[&quot;r_d71979a47f26be46&quot;,&quot;c_49d2267c59cace8b&quot;,null,&quot;rc_ef3303dda6d0c623&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" href="https://www.google.com/search?q=https://www.digikey.com/en/products/detail/panasonic-industrial-automation-sales/GX-H12A/2595851" class="ng-star-inserted" data-hveid="0" decode-data-ved="1" data-ved="0CAAQ_4QMahgKEwi1rfSSueORAxUAAAAAHQAAAAAQqQI">Panasonic GX-H12A</a></link-block> | Most reliable for authentic parts. |
-| **Mouser** | <link-block _nghost-ng-c2006642325="" class="ng-star-inserted"><a _ngcontent-ng-c2006642325="" target="_blank" rel="noopener" externallink="" _nghost-ng-c3711450502="" jslog="197247;track:generic_click,impression,attention;BardVeMetadataKey:[[&quot;r_d71979a47f26be46&quot;,&quot;c_49d2267c59cace8b&quot;,null,&quot;rc_ef3303dda6d0c623&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" href="https://www.google.com/search?q=https://www.mouser.com/ProductDetail/Panasonic-Industrial-Automation/GX-H12A" class="ng-star-inserted" data-hveid="0" decode-data-ved="1" data-ved="0CAAQ_4QMahgKEwi1rfSSueORAxUAAAAAHQAAAAAQqgI">Panasonic GX-H12A</a></link-block> | Excellent international shipping options. |
-| **RS Components** | <link-block _nghost-ng-c2006642325="" class="ng-star-inserted"><a _ngcontent-ng-c2006642325="" target="_blank" rel="noopener" externallink="" _nghost-ng-c3711450502="" jslog="197247;track:generic_click,impression,attention;BardVeMetadataKey:[[&quot;r_d71979a47f26be46&quot;,&quot;c_49d2267c59cace8b&quot;,null,&quot;rc_ef3303dda6d0c623&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" href="https://www.google.com/search?q=https://uk.rs-online.com/web/p/proximity-sensors/1712534" class="ng-star-inserted" data-hveid="0" decode-data-ved="1" data-ved="0CAAQ_4QMahgKEwi1rfSSueORAxUAAAAAHQAAAAAQqwI">GX-H12A Inductive Sensor</a></link-block> | Best for UK and European users. |
-| **Official Panasonic Store** | <link-block _nghost-ng-c2006642325="" class="ng-star-inserted"><a _ngcontent-ng-c2006642325="" target="_blank" rel="noopener" externallink="" _nghost-ng-c3711450502="" jslog="197247;track:generic_click,impression,attention;BardVeMetadataKey:[[&quot;r_d71979a47f26be46&quot;,&quot;c_49d2267c59cace8b&quot;,null,&quot;rc_ef3303dda6d0c623&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" href="https://industry.panasonic.com" class="ng-star-inserted" data-hveid="0" decode-data-ved="1" data-ved="0CAAQ_4QMahgKEwi1rfSSueORAxUAAAAAHQAAAAAQrAI">Industry.panasonic.com</a></link-block> | For verification of technical datasheets. |
+| **Digi-Key** | [Panasonic GX-H12A](https://www.digikey.com/en/products/detail/panasonic-industrial-automation-sales/GX-H12A/2595851) | Most reliable for authentic parts. |
+| **Mouser** | [Panasonic GX-H12A](https://www.mouser.com/ProductDetail/Panasonic-Industrial-Automation/GX-H12A) | Excellent international shipping options. |
+| **RS Components** | [GX-H12A Inductive Sensor](https://uk.rs-online.com/web/p/proximity-sensors/1712534) | Best for UK and European users. |
+| **Official Panasonic Store** | [Industry.panasonic.com](https://industry.panasonic.com) | For verification of technical datasheets. |
 
 * * *
 

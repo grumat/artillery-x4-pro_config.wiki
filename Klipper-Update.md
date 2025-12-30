@@ -237,7 +237,7 @@ First the linux MCU:
 make flash
 ```
 
-The second CPU is reposnsible for almost any peripheral of your printer. Now make firmware for the 2nd MCU, like this:
+The second CPU is responsible for almost any peripheral of your printer. Now make firmware for the 2nd MCU, like this:
 
 ```sh
 # Clean previous build files
@@ -272,14 +272,14 @@ cd ..
 
 ## Install Firmware on the MCU
 
-Now read carefully. All tests I did, shows that there is no need to update the factory default firmware and everything seems to work fine.
+*Now read carefully. **<big>All tests I did, shows that there is no need to update the factory default firmware and everything seems to work fine.**</big>*
 
-But for a true compatibility standard, I strongly recommend doing the steps on this chapter.
+But if you want to maximize compatibility, I strongly recommend doing the steps on this chapter.
 
 If you are in doubt, consider the following:
 - Install for perfect compatibility
 - Install it to benefit from all recent bug fixes
-- Factory default software is not compatible with this firmware. It will freeze during boot.
+- <big>**Factory default software is not compatible with this firmware. It will freeze during boot.**</big>
 - You can always switch to the original firmware following the instructions on this chapter, even on a frozen printer, using the [Terminal Access](Terminal-Access-Using-COM-Port).
 
 Writing the new firmware goes like this:
