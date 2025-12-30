@@ -2,6 +2,8 @@
 
 *Optimizing the Artillery SideWinder X4 Pro/Plus for a Perfect First Layer*
 
+**Revision 3**
+
 ## Introduction
 
 The inductive Z-probe is often considered the **Achilles' heel** of the Artillery X4 series. While these sensors are incredibly durable and resistant to dust and oil, they lack the native precision of mechanical sensors like the BL-Touch.
@@ -17,7 +19,6 @@ To achieve maximum stability, I implemented and tested six specific modification
 3. **Sensor Rotation:** Rotating the probe 180° to improve internal shielding.
 4. **Slower Probing Speed:** Reducing Z-axis speed during sampling to minimize vibration.
 5. **Electronic Filtering:** Adding capacitors to the print head to cut electrical noise.
-6. **Filament Management:** Optimizing the filament path to reduce mechanical tension on the toolhead.
 
 ## Real-World Performance (Phase 3 Results)
 
@@ -39,7 +40,7 @@ By implementing these changes, the "jitter" of your Z-offset is cut by more than
 
 For the best balance of effort and reward, I recommend the following:
 
-- **Essential (Software):** Implement Tweaks 2 and 4. These require no hardware changes—just a few edits to your `printer.cfg`.
+- **Essential (Software):** Implement Tweaks 1, 2 and 4. These require no hardware changes—just a few edits to your `printer.cfg`.
 - **Advanced (Hardware):** Implement Tweaks 3 and 5 if you are comfortable with light disassembly and soldering.
 
 * * *
@@ -59,15 +60,51 @@ The testing tool captures `PROBE_ACCURACY` results repeatedly to see how the sen
 
 ## 2. Detailed Tweak Analysis
 
+### Tweak 1: Sensor-to-Nozzle Offset
+
+Measuring the distance between sensor and nozzle, I recommend the following settings:
+
+```gcode
+[probe]
+...
+x_offset:-18
+y_offset: 20	# 14 for 180° sensor mount
+...
+```
+
 ### Tweak 2: Klipper Sampling Algorithm
 
-Averaging a higher number of samples removes inherent system noise. Increasing `samples` to 10 in your configuration allows Klipper to converge on a much more stable "true" value.
+Reducing speed and averaging a higher number of samples removes inherent system noise. Increasing `samples` to 10 in your configuration allows Klipper to converge on a much more stable "true" value.
 
-- *Recommended `printer.cfg` change:* `samples: 10`
+Recommended `printer.cfg` change:
+
+```gcode
+[probe]
+...
+samples: 10
+...
+```
 
 ### Tweak 3: Sensor Rotation
 
 The internal components of the inductive probe are shielded. Rotating the sensor 180° horizontally changes how it "sees" the metal frame of the print head. This reduces interference from the toolhead's own structure, acting like a "sun hat" for the sensor.
+
+### Tweak 4: Slower Probing Speed
+
+Changing speed of the Z axis while sampling is also crucial. The sampling method set to `median` helps also a lot.
+
+Recommended `printer.cfg` change:
+
+```gcode
+[probe]
+...
+speed: 3.0
+lift_speed: 12.0
+samples_result: median
+...
+```
+
+
 
 ### Tweak 5: Filter Capacitors (Electronic Noise)
 
@@ -87,23 +124,47 @@ The following table shows the "Range" (Difference between highest and lowest pro
 | **Phase 3 StdDev** | **8.42** | **4.33** | **3.73** | **3.48** | **3.67** |
 | **Phase 4 StdDev** | 8.30 | 4.71 | 3.71 | 3.72 | 3.53 |
 
+* *The last column adds the filament to the toolhead. This is 
 
 ## 4. Perfectionist Settings (Klipper)
 
-If you prioritize precision over speed, use these settings in your `[probe]` section:
+Revising all settings, I suggest a more balanced settings, generally prioritizing precision over speed, use these settings in your `[probe]` section:
 
 ```gcode
 [probe]
-samples: 10
-samples_result: average
+samples: 4
+samples_result: median
 sample_retract_dist: 5.0
 samples_tolerance: 0.015
 samples_tolerance_retries: 5
-speed: 2       # Tweak 4: Slower speed for better accuracy
-lift_speed: 8
+speed: 3       # Tweak 4: Slower speed for better accuracy
+lift_speed: 12
 ```
+
+* *Note that I recommend reducing the samples to 4, since the most sensible improvement is a result of the slower speed.*
 
 ## 5. Final Considerations on Sensor Sensitivity
 
 Inductive sensors are susceptible to **Ambient Temperature Variation**. As the air around the print head heats up (especially when printing PETG or ABS), the sensor’s trigger point shifts. By using the tweaks above—specifically increasing the sample count and slowing the probe speed—you mathematically "dampen" the impact of these thermal fluctuations.
+
+
+# APPENDIX 2: Graphs
+
+All sampled data is stored on the repository. I just put results of each tweak for visual comparison:
+
+
+## Factory Default
+![probe_accuracy_0.jpg](images/probe_accuracy_0.jpg)
+
+## 180° Rotation
+![probe_accuracy_180.jpg](images/probe_accuracy_180.jpg)
+
+## Slower Speed
+![probe_accuracy_slow.jpg](images/probe_accuracy_slow.jpg)
+
+## Electronic Filtering
+![probe_accuracy_slow_cap.jpg](images/probe_accuracy_slow_cap.jpg)
+
+## Filament Load Side Effect
+![probe_accuracy_slow_cap.jpg](images/probe_accuracy_filament.jpg)
 
