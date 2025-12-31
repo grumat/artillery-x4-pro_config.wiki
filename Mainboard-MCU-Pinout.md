@@ -48,15 +48,15 @@ For an alphabetical list, see the following table:
 | PB13 | TF:SCK     | Clock for TF/MMC Card (SPI2)                  |
 | PB14 | TF:MISO    | Master In/Slave Out of TF/MMC Card (SPI2)     |
 | PB15 | TF:MOSI    | Master Out/Slave In of TF/MMC Card (SPI2)     |
-| PC4  | Z:UART     | Z-Axis driver UART signal                     |
-| PC5  | E:UART     | Extruder driver UART signal                   |
-| PC6  | TF:DET     | TF/MMC card detection (SPI2)                  |
 | PC0  | X-/XDIAG   | Sensorless Homing / Endstop for the X stepper |
 | PC1  | Y-/YDIAG   | Sensorless Homing / Endstop for the Y stepper |
 | PC2  | Z-         | Endstop for the Z stepper (not used)          |
 | PC3  | IO0/ZDIAG  | (not used)                                    |
 | PC4  | Z:UART     | Z-Axis driver UART signal                     |
+| PC5  | E:UART     | Extruder driver UART signal                   |
+| PC6  | TF:DET     | TF/MMC card detection (SPI2)                  |
 | PC7  | FAN 0      | Heat-break Fan                                |
+| PC8  | SERVO      | (not used)                                    |
 | PC9  | FAN 2      | Mainboard Fan                                 |
 | PC10 | Z:STEP     | Z-Axis driver STEP signal                     |
 | PC11 | Z:EN       | Z-Axis driver EN signal                       |

@@ -63,12 +63,6 @@ Double check the location of each  printer frame part and keep the area cleared.
 
 More material could be used here if you also apply a layer of electrical tape.
 
-## Sound Absorbing Fabric
-
-Before closing, you can also add some sound-absorbing fabric, but keep in mind that enough clearance is needed for heat generating elements:
-
-![](images/damping-sound-absorbing-fabric.jpg)
-
 
 # Results
 

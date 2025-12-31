@@ -57,6 +57,7 @@ In this section you will find some suggested printer modifications:
 - [Fan Duct to Improve Stepper Drivers Cooling](Fan-Duct-to-Improve-Stepper-Drivers-Cooling): describes a simple modification that improves stepper drivers cooling.
 - [Adding an Additional USB Connection](Adding-an-Additional-USB-Connection): describes the steps on how to add an additional USB 2.0 connector to your printer.
 - [Noise Reduction Modifications](Noise-Reduction-Modifications): is an article that describes how to use noise dampening elements to reduce noise levels up to 10dBA.
+- Replacing Inductive Sensor by industrial grade precision **Panasonic-GX‐H12A**: Please see the article collection about Z-Offset in the **Issues and Fixes** section below
 
 ## Printer OS Updates and Low-Level Configuration
 
@@ -76,17 +77,25 @@ These are articles with general information:
 - [Filament Tips](Filament-Tips) contains a short annotation of filament calibration information and should be used as a start point for Filament usage.
 
 
+# OrcaSlicer Configuration
+
+This section contains some tips for OrcaSlicer:
+
+- [Nozzle Wipe and Purge Line Fix](Nozzle-Wipe-and-Purge-Line-Fix) fixes the issue of cold hot-end during print start. This affects users of OrcaSlicer.
+
+- [Redesign of Orca Startup Code](Redesign-of-Orca-Startup-Code) describes my complete redesign of Orca Startup Code SW4 Printers.
+
+
 # Issues and Fixes
 
 This section collects my improvements to the original printer configuration.
 
 - [Automatic Unbrick Tool](Automatic-Unbrick-Tool) describes an automatic printer unbrick tool developed by myself.
-- [Nozzle Wipe and Purge Line Fix](Nozzle-Wipe-and-Purge-Line-Fix) fixes the issue of cold hot-end during print start. This affects users of OrcaSlicer.
 - [X Homing For Pause](X-Homing-For-Pause): Have you reached the end of a filament spool and print head stays straight over your model? Purging new plastic spool messes the current print object... Here is the solution!
 - [Z-Offset - Master Roadmap](Z‐Offset-‐-Master-Roadmap) Achieving Sub-Micron Precision on the Artillery SideWinder X4
-  - [The Inductive Z‐Probe](The-Inductive-Z‐Probe): Improve your Z offset
-  - [Tweak 5: Installing Filter Capacitors](Tweak-5-‐-Installing-Filter-Capacitors)
-  - [Continuation ‐ The Professional Upgrade (Panasonic-GX‐H12A)](Continuation-‐-The-Professional-Upgrade-(Panasonic-GX‐H12A)): Moving beyond the limits of generic sensors to industrial-grade precision.
-- [Unbrick Printer Having SSH Access](Unbrick-Printer-Having-SSH-access): Uses a clone version of Artillery installation to recover the printer
+    - [The Inductive Z‐Probe](The-Inductive-Z‐Probe): Improve your Z offset
+    - [Tweak 5: Installing Filter Capacitors](Tweak-5-‐-Installing-Filter-Capacitors)
+    - [Continuation: The Professional Upgrade (Panasonic-GX-H12A)](Continuation-‐-The-Professional-Upgrade-(Panasonic-GX‐H12A)): Moving beyond the limits of generic sensors to industrial-grade precision.
+- [Unbrick Printer Having SSH Access](Unbrick-Printer-Having-SSH-access): Uses a clone version of Artillery installation in and USB Flash to recover the printer without opening the printer
 
 
