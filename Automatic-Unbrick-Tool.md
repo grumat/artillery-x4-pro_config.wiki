@@ -125,6 +125,7 @@ This appendix provides a quick reference to the internal wiki topics mentioned t
 | --- | --- |
 | Checking/Fixing Disk Space | [Migrating to a 32GB eMMC](Migrating-to-a-32GB-eMMC) |
 | Obtaining Printer IP Address | [Fluidd Access](Fluidd-Access) |
+| Input Pin Polarity (Z-Probe) | [Continuation: The Professional Upgrade (Panasonic-GX-H12A)](Continuation-‐-The-Professional-Upgrade-(Panasonic-GX‐H12A)) |
 | Distance Sensor Offset (Z-Probe) | [The Inductive Z‐Probe](The-Inductive-Z‐Probe) |
 | Manual Bed Leveling | [Adjusting Bed Level Screws](Adjusting-Bed-Level-Screws) |
 | Enhanced Mainboard Fan Control | [Smarter Mainboard Fan Controller](Smarter-Mainboard-Fan-Controller) |

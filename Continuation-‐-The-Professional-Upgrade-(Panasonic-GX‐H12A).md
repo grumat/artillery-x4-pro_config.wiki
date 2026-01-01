@@ -73,11 +73,11 @@ The Panasonic GX-H12A upgrade is the final word in Z-axis reliability for the Ar
 
 ### Performance of Baolsen Sensor (Factory Default)
 
-![probe_accuracy_baolsen.jpg](https://sourceforge.net/p/artillery-sw-x4-klipper-images/code/ci/master/tree/wiki/images/probe_accuracy_baolsen.jpg?format=raw)
+![probe_accuracy_baolsen.jpg](images/probe_accuracy_baolsen.jpg)
 
 ### Performance of Panasonic Sensor
 
-![probe_accuracy_panasonic.jpg](https://sourceforge.net/p/artillery-sw-x4-klipper-images/code/ci/master/tree/wiki/images/probe_accuracy_panasonic.jpg?format=raw)
+![probe_accuracy_panasonic.jpg](images/probe_accuracy_panasonic.jpg)
 
 
 * * *
