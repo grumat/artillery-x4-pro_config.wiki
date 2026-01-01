@@ -22,7 +22,8 @@ The following requisites are necessary.
 
 You need a USB-A to USB-C cable to connect your PC to your printer.
 
-![USB-A to USB-C](https://media.rs-online.com/R2133135-01.jpg)
+<img src="https://media.rs-online.com/R2133135-01.jpg" width="350px">
+
 
 > Most modern computers have also USB-C ports. In this case a USB-C to USB-C cable is also valid.
 
@@ -30,7 +31,7 @@ You need a USB-A to USB-C cable to connect your PC to your printer.
 
 Download [PuTTY](https://www.putty.org/) from its [website](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). For most users, the **64-bit x86** is the option to go. 
 
-![PuTTY](https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/PuTTY_Icon_upstream.svg/1200px-PuTTY_Icon_upstream.svg.png)
+![PuTTY](https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/PuTTY_Icon_upstream.svg/200px-PuTTY_Icon_upstream.svg.png)
 
 Install it on your PC.
 

@@ -2,17 +2,17 @@ This article shows a collection of photos of the internal circuits of the Artill
 
 The screws to open the bottom cover are marked on the picture:
 
-![printer-bottom.jpg](images/printer-bottom.jpg)
+<img src="images/printer-bottom.jpg" width="100%">
 
 > Note that two screws for the plastic front panel aren't required for this procedure.
 
 Please note that a warranty seal is attached to the Stepper-Y:
 
-![warranty-void.jpg](images/warranty-void.jpg)
+<img src="images/warranty-void.jpg" width="100%">
 
 This is a general view, after removing the bottom cover: 
 
-![general-view.jpg](images/general-view.jpg)
+<img src="images/general-view.jpg" width="100%">
 
 At the top section you see the:
 - AC socket module
@@ -29,29 +29,29 @@ At the bottom section:
 
 The next picture shown the AC cabling:
 
-![ac-cabling.jpg](images/ac-cabling.jpg)
+<img src="images/ac-cabling.jpg" width="100%">
 
 And a more detailed view of the wiring of the power module:
 
-![power-supply-cabling.jpg](images/power-supply-cabling.jpg)
+<img src="images/power-supply-cabling.jpg" width="100%">
 
 A detail of the AC input and the Stepper-Y:
 
-![ac-input-steppery-detail.jpg](images/ac-input-steppery-detail.jpg)
+<img src="images/ac-input-steppery-detail.jpg" width="100%">
 
 This picture is a close look to the **heat bed cabling**:
 
-![heat-bed-cabling.jpg](images/heat-bed-cabling.jpg)
+<img src="images/heat-bed-cabling.jpg" width="100%">
 
 On the left side of the main board we see connections for all fans and the gantry led strip:
 
-![main-board-left.jpg](images/main-board-left.jpg)
+<img src="images/main-board-left.jpg" width="100%">
 
 > At the center of this image you see the SWD connection. This connector allows the *Serial Wire Debug* to access the STM32 chip in low level, using a ST-Link debug probe.
 
 The next picture contains a lot of important stuff.
 
-![main-board-stepper-cabling.jpg](images/main-board-stepper-cabling.jpg)
+<img src="images/main-board-stepper-cabling.jpg" width="100%">
 
 You can see:
 - All stepper motors connectors right above each blue heat-sinks.
@@ -62,13 +62,13 @@ You can see:
 
 Almost the same content as before, but another angle:
 
-![main-board-top.jpg](images/main-board-top.jpg)
+<img src="images/main-board-top.jpg" width="100%">
 
 An additional detail here are the power cabling wires an polarity.
 
 And a *solo* image of the main board is here:
 
-![mainboard.jpg](images/mainboard.jpg)
+<img src="images/mainboard.jpg" width="100%">
 
 Some interesting upgrades I see here:
 - Additional USB port
@@ -76,13 +76,11 @@ Some interesting upgrades I see here:
 
 Detail of the installation of the **Resonance Compensation Sensor**:
 
-![adx1-detail.jpg](images/adx1-detail.jpg)
-
-> TODO
+<img src="images/adx1-detail.jpg" width="100%">
 
 
 # Print Head Connectors
 
-Because many connecors have the same size it is possible to accidentally swap them. This picture shows the function of each connector:
+Because many connectors have the same size it is possible to accidentally swap them. This picture shows the function of each connector:
 
-![ph-pcb-connectors.jpg](images/ph-pcb-connectors.jpg)
+<img src="images/ph-pcb-connectors.jpg" width="100%">

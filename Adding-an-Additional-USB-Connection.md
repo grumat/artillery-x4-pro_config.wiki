@@ -11,12 +11,12 @@ Your printer main-board contains an unpopulated USB connector and with the addit
 
 I found a USB cable in Aliexpress that has the JST 2.5 connector and 1,5m length. Most of the sellers have a 30cm cable, which is too short to be used for that purpose.
 
-THis is the link: [USB Female Terminal Data Line PH2.0 4P, 1500mm](https://www.aliexpress.com/item/1005008432970087.html?spm=a2g0o.order_list.order_list_main.17.246d18028bQpQr).
+This is the link: [USB Female Terminal Data Line PH2.0 4P, 1500mm](https://www.aliexpress.com/item/1005008432970087.html?spm=a2g0o.order_list.order_list_main.17.246d18028bQpQr).
 
 
 # Pin-Out
 
-Unfortunately the pin-out used by Artillery does not match the standard cables sold by the eCommerces. THis is the pin-out used by standard cables:
+Unfortunately the pin-out used by Artillery does not match the standard cables sold by the eCommerces. This is the pin-out used by standard cables:
 
 ![usb2-connector-factory-pinout.jpg](images/usb2-connector-factory-pinout.jpg)
 
@@ -57,7 +57,7 @@ Once the tab is released, gently pull the wire and its terminal out of the conne
 
 This is a picture showing the principles of swapping wires:
 
-![](https://lowpowerlab.com/forum/index.php?action=dlattach;topic=3853.0;attach=3043;image)
+<img src="https://lowpowerlab.com/forum/index.php?action=dlattach;topic=3853.0;attach=3043;image" style="width:100%; height:auto;">
 
 ## Important considerations:
 
@@ -74,7 +74,7 @@ Pay attention to the orientation of the connector and the locking mechanism to e
 
 This is the new pin-out (seen from the locking tabs side):
 
-![usb2-new-pinout.jpg](images/usb2-new-pinout.jpg)
+<img src="images/usb2-new-pinout.jpg" style="width:100%; height:auto;">
 
 Finally, make sure your printer has no connection to the mains. Then open it. At the back of your printer case, you have a small cutout, where you can insert your cable. Use the existing cable paths to conduct your USB cable until you reach the main-board.
 

@@ -3,11 +3,11 @@ This article shows how to perform PID calibration.
 
 # Introduction
 
-Temperature regulation for the nozzle and the print bed uses a well nown algorithm called *PID regulator* (i.e. Proportional-Integral-Derivative controller). A default factory value is delivered with your printer for a generic case.
+Temperature regulation for the nozzle and the print bed uses a well known algorithm called *PID regulator* (i.e. Proportional-Integral-Derivative controller). A default factory value is delivered with your printer for a generic case.
 
 To improve your printer, considering your specific setup, just run the PID calibration on your local device.
 
-> Please reserve some time to do this, becasue the calibration of your heat bed is quite lengthy.
+> Please reserve some time to do this, because the calibration of your heat bed is quite lengthy.
 
 
 # Performing PID Calibration of the Extruder

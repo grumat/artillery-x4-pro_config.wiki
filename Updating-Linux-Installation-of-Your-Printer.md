@@ -79,11 +79,11 @@ Get:12 http://deb.debian.org/debian e arm64 Packages [64.2 kB]
 ...
 Get:19 http://deb.debian.org/debian buster-updates/main armhf Packages 8-18-2019.35.pdiff [283 B]
 Reading package lists... Done                                                0s
-E: The repository 'http://deb.debian.org/debian buster-backports Release' no longer has a Releas repository can't be done securely, and is therefore disabled by default.
-N: See apt-secure(8) reation and user configuration details.
-N: Repository 'http://sy.debian.org buster/updates InRelease' changed its 'Suite' value from 'oldstable' to 'oldoldstable'
+E: The repository 'http://deb.debian.org/debian buster-backports Release' no longer has a Release repository can't be done securely, and is therefore disabled by default.
+N: See apt-secure(8) reaction and user configuration details.
+N: Repository 'http://sy.debian.org buster/updates InRelease' changed its 'Suite' value from 'oldstable' to 'oldstable'
 N: Repository 'http://deb.dorg/debian buster InRelease' changed its 'Version' value from '10.12' to '10.13'
-N: Repository 'http://deb.debian.org/debian bu InRelease' changed its 'Suite' value from 'oldstable' to 'oldolepository 'http://deb.debian.org/debian buster-updates InRelease' changed its 'Suite' value fromo 'oldoldstable-updates'
+N: Repository 'http://deb.debian.org/debian bu InRelease' changed its 'Suite' value from 'oldstable' to 'oldoldrepository 'http://deb.debian.org/debian buster-updates InRelease' changed its 'Suite' value from 'oldoldstable-updates'
 ```
 
 ## Upgrading all the Packages

@@ -1,5 +1,3 @@
-# **Main Index**
-
 Welcome to the GruMat's Artillery X4 Pro Config wiki!
 
 
@@ -44,6 +42,7 @@ These are articles showing ways to access and configure your printer using a PC:
 ## Printer Configuration
 
 These articles show how to update specific printer settings:
+- [Interactive Z‐Offset Calibration Guide](Interactive-Z‐Offset-Calibration-Guide) shows a method better than the touch panel to calibrate Z-Offset.
 - [Adjusting Bed Level Screws](Adjusting-Bed-Level-Screws) shows how to use the `SCREWS_TILT_CALCULATE` Klipper command with the Artillery SW-X4 Pro.
 - [Improved Beb Mesh Calibration](Improved-Beb-Mesh-Calibration): Shows how to configure Klipper to sample more points of your print bed to improve bed levelling issues.
 - [Fan Noise Reduction](Fan-Noise-Reduction) describes a couple of tips to reduce noise caused by fans.

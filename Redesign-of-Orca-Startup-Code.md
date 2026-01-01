@@ -1,4 +1,4 @@
-# <big>Redesign of Orca Startup Code</big>
+*This article describes replacement script code for the OrcaSlicer tool, that may improve your print quality*
 
 # Printer Startup Code
 
@@ -88,18 +88,22 @@ To summarize, I will describe only what changes:
 - Use of the `DRAW_LINE` macro that produces a easy to remove filament purge.
 - Use the `BED_MESH_PROFILE` macro to load your bed mesh
 
+***Notice:*** *The control panel of your printer automatically loads the default bed mesh, when the printer start. This will generally work on the daily basis, but you will never be sure without a manual check. The proposal here is to provide a **controlled behavior** for your prints.*
+
 
 ## Important Advice
 
 Very important to notice before applying this change:
 - Ensure you have updated firmware, since Artillery made several changes for these macros
-- You have to perform bed mesh calibration to your printer. The print will **fail** if you don't do so.
+- You have to perform bed mesh calibration to your printer. The print may **fail** if you don't do so.
 
 
 ## Z-Offset Calibration
 
-When performing Z-Offset calibration you **shall** to follow these steps:
+When performing Z-Offset calibration you **shall** follow these steps:
 - Comment the line `BED_MESH_PROFILE LOAD=default` out, by adding a `;` at the start of the line.
+- Use Fluidd web interface and make sure that bed mesh is cleared.  
+  (newer Klipper firmware allows you to load/unload)
 - Make your calibration using the method you are used to.
 - Perform a new bed mesh calibration, only after you have a valid Z-offset.
 - Reactivate the line you commented out.

@@ -74,7 +74,7 @@ Now save the public key by pressing **[Save public key]** button. The recommende
 
 I saved with the "**sw-x4.public**" file name.
 
-The same you do with the porivate key by pressing the **[Save private key]** button: 
+The same you do with the private key by pressing the **[Save private key]** button: 
 
 ![puttygen-save-private.jpg](images/puttygen-save-private.jpg)
 
@@ -171,10 +171,10 @@ WinSCP is a tool that everyone will love, because it is a graphical file explore
 
 Open WinSCP and click on **[New Site]** option on the left tree:
 
-![images/wincsp-config.jpg](images/winscp-start.jpg)
+![images/winscp-start.jpg](images/winscp-start.jpg)
 
 Please do the following:
-- Sselect **SCP** file protocol.
+- Select **SCP** file protocol.
 - Fill in the **IP address** of your printer.
 - Keep the port number value **22**.
 - In the user name box type: **root**.
@@ -182,23 +182,23 @@ Please do the following:
 
 On my case, the result looks like this:
 
-![images/wincsp-config.jpg](images/wincsp-config.jpg)
+![images/winscp-config.jpg](images/winscp-config.jpg)
 
-Now click on the **[Advanced...]** button. THis opens up a lot of options. We are interested on the **[Authentication]** section, so select it on the left tree.
+Now click on the **[Advanced...]** button. This opens up a lot of options. We are interested on the **[Authentication]** section, so select it on the left tree.
 
 The single modification you will have to do here is to select your private key. For this click on the **[...]** button at the right of the **Private key file** box. Here you select the private key from the location you have previously saved.
 
 In my setup the result looks like this:
 
-![images/wincsp-config.jpg](images/winscp-advanced.png)
+![images/winscp-advanced.jpg](images/winscp-advanced.png)
 
 Click **[OK]** to close the **Advanced Site Settings** dialog. It returns back to the **Login** dialog. Here you just click the **[Save]** button.
 
-![images/wincsp-config.jpg](images/winscp-save.jpg)
+![images/winscp-save.jpg](images/winscp-save.jpg)
 
 Ok, ready? Now click the **[Login]** button to start your session. The result is shown on the next picture:
 
-![images/wincsp-config.jpg](images/winscp-browser.jpg)
+![images/winscp-browser.jpg](images/winscp-browser.jpg)
 
 This tool works similar to the **Windows Explorer**. Some features that I like to mention:
 - At the left tree you see your folder structure.

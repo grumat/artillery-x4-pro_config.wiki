@@ -2,7 +2,7 @@ This article shows you how to migrate your entire 8GB setup to a new 32GB eMMC c
 
 # Introduction
 
-This printer, like many others, is based on the MakerBase MKS SKIPR design. Because it is a lower peiced product it comes with a 8GB eMMC, which offers a limited storage space. If you want to store lots of `.gcode` files an video recordings you will easily hit your free storage limit
+This printer, like many others, is based on the MakerBase MKS SKIPR design. Because it is a lower priced product it comes with a 8GB eMMC, which offers a limited storage space. If you want to store lots of `.gcode` files an video recordings you will easily hit your free storage limit
 
 For less than 20 bucks you can upgrade your printers flash memory size. Just search for "Makerbase eMMC 32GB" on Amazon or AliExpress. 
 
@@ -17,7 +17,7 @@ You have to download and install a software called rufus, and the official site 
 
 Download and extract [qemu-img-windows](https://cloudbase.it/qemu-img-windows/). Extract it on your Downloads folder (Windows creates the `qemu-img-windows` folder)
 
-For addtional configurations you need [SSH Access](SSH-Access) or [Terminal Access Using COM Port](Terminal-Access-Using-COM-Port).
+For additional configurations you need [SSH Access](SSH-Access) or [Terminal Access Using COM Port](Terminal-Access-Using-COM-Port).
 
 
 # Description of the Procedure

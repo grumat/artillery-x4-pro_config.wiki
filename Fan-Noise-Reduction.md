@@ -88,7 +88,7 @@ Notice that I changed the name stored in brackets. This way, **fluidd** will sho
 My advice for improved noise reduction, is to buy from other suppliers. For example, I bought a 
 Sunon MagLev KDE2404PKVX, which produces a lower frequency noise than the original and reduces the noise level quite a lot. The single only issue is that the auto start circuit of this unit does not allow PWM control. So you can only run it at 100%.
 
-The intentionof this section is to provide consistent specification for the factory default parts, since specification from sites like AliExpress are at the most, very poor.
+The intention of this section is to provide consistent specification for the factory default parts, since specification from sites like AliExpress are at the most, very poor.
 
 Although I found the supplier, the exact part numbers didn't match. So I am unable to define if these are ball or sleeve bearing models. It could be a case that a special batch was made for Artillery. 
 

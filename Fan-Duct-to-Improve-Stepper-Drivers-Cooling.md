@@ -12,7 +12,7 @@ So I deigned a fan duct that will concentrate the air flow to accomplish an opti
 
 Lets present some pictures of the part and describe its functionality.
 
-This is the prespective of the air entry:
+This is the perspective of the air entry:
 
 ![fan-duct-model-1.jpg](images/fan-duct-model-1.jpg)
 
@@ -41,7 +41,7 @@ The parts can be downloaded in one of the following sources:
 - [Printables](https://www.printables.com/model/1330681-artillery-sw-x4-main-board-fan-duct)
 - [Thingiverse](https://www.thingiverse.com/thing:7068639)
 
-Use PETG or even PLA with your prefered slicer. The best is to print it upside down. You will need some supports.
+Use PETG or even PLA with your preferred slicer. The best is to print it upside down. You will need some supports.
 
 
 ## Damping Noise

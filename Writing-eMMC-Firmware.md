@@ -45,7 +45,7 @@ It can be easily found on AliExpress, eBay or Amazon.
 
 ## eMMC module
 
-> **Important!** Make sure your printer is powered off and disconected from the mains.
+> **Important!** Make sure your printer is powered off and disconnected from the mains.
 
 The eMMC is attached to the main board of the printer with two screws. Yo have to remove the module and connect to the **Makerbase EMMC Adapter**.
 
