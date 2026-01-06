@@ -8,6 +8,10 @@ After implementing the six tweaks outlined in our previous guide, a half year ag
 
 By replacing the factory sensor with a **Panasonic GX-H12A**, we move from hobbyist-level repeatability to industrial precision.
 
+![](images/replace-sensor.jpg)
+
+*Both sensors have the same form factor*
+
 ## The Hardware Swap: Logic and Physics
 
 The Panasonic GX-H12A is a high-end Japanese inductive sensor. While it is a drop-in physical fit, it operates on a different logic gate:
