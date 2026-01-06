@@ -1,5 +1,3 @@
-# Master Roadmap
-
 *Achieving Sub-Micron Precision on the Artillery SideWinder X4*
 
 ## Summary of the Journey
@@ -36,7 +34,7 @@ Depending on your comfort level with hardware and your budget, here are the thre
 
 - **Action:** Replace the Baolsen sensor with the **Panasonic GX-H12A**.
 - **Result:** Industrial-grade sub-micron precision. This is the "set it and forget it" solution.
-- **Guide:** [The Professional Upgrade (Panasonic GX-H12A)](Continuation-‐-The-Professional-Upgrade-(Panasonic-GX‐H12A))
+- **Guide:** [The Professional Upgrade (Panasonic-GX-H12A)](Continuation-‐-The-Professional-Upgrade-(Panasonic-GX‐H12A))
 
 * * *
 
@@ -60,7 +58,7 @@ For the best experience, read the articles in this order:
     - Understand why the sensor fails and how to run the `PROBE_ACCURACY` tests.
 2. **[Tweak 5: Installing Filter Capacitors](Tweak-5-‐-Installing-Filter-Capacitors)**
     - Learn how to add electronic filtering to stabilize your existing sensor.
-3. **[Continuation ‐ The Professional Upgrade (Panasonic-GX‐H12A)](Continuation-‐-The-Professional-Upgrade-(Panasonic-GX‐H12A))**
+3. **[Continuation: The Professional Upgrade (Panasonic-GX-H12A)](Continuation-‐-The-Professional-Upgrade-(Panasonic-GX‐H12A))**
     - The final hardware swap for those who want the ultimate level of precision.
 
 * * *
