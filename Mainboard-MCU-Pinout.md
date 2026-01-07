@@ -1,16 +1,14 @@
-# Mainboard MCU Pinout
-
 This article describes MCU pinout of the Artillery Sidewinder X4 pro/plus 3D printers.
 
 
-## Official Diagram
+# Official Diagram
 
 This is the official pinout map of the Artillery SideWinder X4 series:
 
 ![main-board-pinout.jpg](images/main-board-pinout.jpg)
 
 
-## STM32F402RT6 Pin List
+# STM32F402RT6 Pin List
 
 For an alphabetical list, see the following table:
 

@@ -27,7 +27,7 @@ Note that the procedure explains how to perform a backup, so you are always able
 
 [Advanced SSH Access](Advanced-SSH-Access)
 
-For the sake of *documenting* the stuff you are doing, terminal commands have comments on the line stating with a `#`. This is only to help your understanding. You should type the fl=line with the command, ignoring the line with comment.
+For the sake of *documenting* the stuff you are doing, terminal commands have comments on the line stating with a `#`. This is only to help your understanding. You should type the line with the command, ignoring the line with comment.
 
 So for example:
 ```sh
