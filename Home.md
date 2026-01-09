@@ -49,6 +49,7 @@ These articles show how to update specific printer settings:
 - [Smarter Mainboard Fan Controller](Smarter-Mainboard-Fan-Controller) shows a way to reliably use the main-board controller fan, based on multiple sensors.
 - [Temperatures for Host and MCU](Temperatures-for-Host-and-MCU) describes how to add temperatures to the monitoring panel of your web interface.
 - [PID Calibration](PID-Calibration): An article showing how to improve nozzle temperature regulation.
+- [Belt Tension Calibration](Belt-Tension-Calibration): This article discusses the basics for belt tension calibration.
 
 ## Printer MODs
 

@@ -1,4 +1,4 @@
-Proper belt tension is critical for achieving high-quality prints and longevity for your machine.<source-footnote ng-version="0.0.0-PLACEHOLDER" _nghost-ng-c800983380=""></source-footnote> Because the SideWinder X4 series utilizes high-speed Klipper firmware, the physical state of your belts directly impacts the accuracy of your resonance compensation (Input Shaping).
+Proper belt tension is critical for achieving high-quality prints and longevity for your machine. Because the SideWinder X4 series utilizes high-speed Klipper firmware, the physical state of your belts directly impacts the accuracy of your resonance compensation (Input Shaping).
 
 ## 1. The Physics of Tension: Finding the "Goldilocks" Zone
 
@@ -16,7 +16,7 @@ Maintaining the correct tension is a balance between mechanical reliability and 
 - **Belt Degradation:** The internal fiberglass or steel cords may stretch or snap.
 - **VFA (Vertical Fine Artifacts):** Because stepper motors move in discrete steps, an over-tightened belt acts as a rigid transmitter. It transfers the "cogging" of the motor and the pattern of the belt teeth directly to the print head, creating a vertical "wood grain" texture on the surface of prints.
 
-> **Note:** A slightly softer tension can act as a natural damper, absorbing these micro-vibrations before they reach the nozzle.
+  > **Note:** A slightly softer tension can act as a natural damper, absorbing these micro-vibrations before they reach the nozzle.
 
 * * *
 
@@ -27,13 +27,16 @@ The SideWinder X4 Pro/Plus features built-in tensioning knobs, making adjustment
 - **X-Axis (Gantry):** The adjustment screw is located on the **right-side** assembly of the X-gantry.
 - **Y-Axis (Bed):** The adjustment screw is located at the **front** of the printer, centered under the bed.
 
+![belt-tension-screws.jpg](images/belt-tension-screws.jpg)
+
+
 ## 3. The Frequency Method (Calibration)
 
 While "feel" is subjective, using sound frequency provides a repeatable, scientific measurement. This method is popularized by the Voron Design team and is highly effective for the SideWinder X4 series.
 
 ### Requirements
 
-- **Smartphone App:** "Gates Carbon Drive" or "Smart Belt Tension Meter" (Available on iOS and Android).
+- **Smartphone App:** "Gates Carbon Drive" or "Smart Belt Drive" (Available on [iOS](https://apps.apple.com/us/app/smart-belt-drive/id1093873727) and [Android](https://play.google.com/store/apps/details?id=air.com.hutchinsontransmission.tensiometre&hl=en)).
 - **Measurement Area:** You must measure a specific length of belt to get an accurate frequency reading.
 
 ### The Procedure
